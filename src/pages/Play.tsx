@@ -3,7 +3,7 @@ import { Link, Navigate, useSearchParams } from 'react-router'
 import { Osku } from '../components/Osku'
 import { format } from '../i18n/format'
 import { useI18n } from '../i18n/context'
-import { isModeId, practicePlan, selectedTable } from '../modes'
+import { isModeId, practicePlan, selectedTable, speedPlan } from '../modes'
 import { Learn } from './Learn'
 import { Practice } from './Practice'
 
@@ -20,9 +20,16 @@ export function Play() {
     return <Learn key={table} table={table} />
   }
 
-  const plan = practicePlan(mode, params)
+  const plan = mode === 'speed' ? speedPlan(params) : practicePlan(mode, params)
   if (plan) {
-    return <Practice key={round} title={t.modes[mode].name} plan={plan} onAgain={() => setRound((r) => r + 1)} />
+    return (
+      <Practice
+        key={`${params}-${round}`}
+        title={t.modes[mode].name}
+        plan={plan}
+        onAgain={() => setRound((r) => r + 1)}
+      />
+    )
   }
 
   // Modes with their own view later: show the choices for now

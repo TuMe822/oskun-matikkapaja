@@ -62,6 +62,20 @@ laskua järjestyksessä, esimerkiksi 1 × 7, 2 × 7 ja niin edelleen. Edellinen 
 seuraavan laskun ratkaisemisessa. Vihjeet, palaute ja pisteet toimivat kuten Harjoittele-tilassa.
 Tuloksista pääset takaisin samaan esimerkkiin tai etusivulle.
 
+### Pikahaaste tässä kokeiluhaarassa
+
+Valitse **Pikahaaste** ja ajaksi 30, 60 tai 120 sekuntia. Oletus on 60 sekuntia.
+Kun painat **Aloita**, näet ensimmäisen laskun ja jäljellä olevan ajan. Laskuja tulee
+kaikista tauluista 1–10 niin kauan kuin aikaa riittää. Saat samat vihjeet ja kaksi
+yritystä kuin Harjoittele-tilassa.
+
+Kello käy myös palautteen, **Jatka**-painikkeen odottamisen ja välilehden vaihdon aikana.
+Lähetä vastaus ennen ajan loppumista painamalla **OK** tai Enteriä. Ajan päättyessä
+näet heti tulokset. Oikea vastaus lasketaan mukaan, vaikka Oskun kehu olisi vielä
+näkyvissä. Myös kahteen virheeseen päättynyt lasku on valmis. Keskeneräinen lasku
+jää tuloksen ulkopuolelle. **Uusi pikahaaste** aloittaa samanpituisen kierroksen
+nollasta.
+
 ## Kehitys
 
 Käytä Node.js 22:ta ja npm:ää. Aja komennot projektin juurihakemistossa.
@@ -86,8 +100,9 @@ flowchart TD
     Modes -->|Aloita| Play
     Play -->|Opi| Learn[Esimerkit]
     Learn -->|Kokeile itse| Practice
-    Play -->|practicePlan| Practice[Harjoitusnäkymä]
+    Play -->|practicePlan tai speedPlan| Practice[Harjoitusnäkymä]
     Practice -->|Vastaus tai vihjepyyntö| Session[Harjoitusistunto]
+    Practice -->|Pikahaasteen aika loppuu| Session
     Session -->|Pyyntö| Picker[Laskujen valinta]
     Picker -->|Seuraava lasku| Session
     Session -->|Yritykset| Score[Pisteytys]
@@ -99,7 +114,7 @@ flowchart TD
 | Sijainti | Tehtävä |
 |---|---|
 | [src/App.tsx](src/App.tsx) ja [src/pages/](src/pages/) | Reititys, etusivu, valinnat, harjoittelu ja tulokset |
-| [src/modes.ts](src/modes.ts) | Tilojen asetukset ja harjoituksen laskumäärän ja kertotaulujen tarkistus |
+| [src/modes.ts](src/modes.ts) | Pelitilojen asetukset sekä laskumäärän, ajan ja kertotaulujen tarkistus |
 | [src/components/](src/components/) | Osku, numeronäppäimistö, kuvakkeet, valintapainikkeet ja vihjetekstien muodostus |
 | [src/i18n/](src/i18n/) | Kielivalinta, suomen- ja englanninkieliset tekstit ja paikkamerkit |
 | [src/engine/](src/engine/) | Laskut, vastausten tarkistus, harjoitusistunto, vihjeet ja pisteet |
@@ -115,10 +130,13 @@ riippuvuutta Reactista tai selaimen rajapinnoista.
   taulun järjestyksen. Laskut 7 × 8 ja 8 × 7 kuuluvat eri tauluihin.
 - **Harjoitusistunto.** `createSession` luo tavallisen olion, jonka käyttöliittymä säilyttää
   harjoituksen ajan. Tapahtumankäsittelijät vievät harjoitusta eteenpäin. Reactin uusi
-  renderöinti ei kuluta laskua tai yritystä.
+  renderöinti ei kuluta laskua tai yritystä. Pikahaasteessa laskumäärää ei rajata.
+  [Ajastin](src/pages/useCountdown.ts) tarkistaa aikarajan myös vastattaessa ja sivulle
+  palattaessa, joten selaimen viivästynyt päivitys ei anna lisäaikaa.
 - **Vastausyritykset.** Jokaisesta kelvollisesta vastauksesta syntyy `Attempt`, johon kuuluvat
   lasku, annettu vastaus, oikeellisuus, vihjeiden määrä, yritysnumero ja aikatiedot.
   `final` merkitsee laskun viimeisen yrityksen. Näin uusintayritys ei kasvata laskumäärää.
+  Uuden laskun vastausaika alkaa edellisen palautteen päätyttyä.
 
 ## Testaus
 
@@ -131,6 +149,8 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
   palautetta, tulossivua ja kielivalintaa myös silloin, kun tallennus on estetty.
 - Opi-tilan testit kattavat kuusi selitystapaa kaikissa tauluissa, suomen ja englannin,
   kierroksen etenemisen sekä paluun tuloksista esimerkkeihin.
+- Pikahaasteen testit tarkistavat muun muassa aikavalinnat, vastaamisen aikarajalla,
+  ajan loppumisen kesken palautteen tai uusintayrityksen, taustalta paluun ja uuden kierroksen.
 - [GitHub Actions](.github/workflows/ci.yml) ajaa komennot `npm ci`, `npm run lint`,
   `npm test` ja `npm run build` main-haaran pushien ja pull requestien yhteydessä.
 
@@ -138,8 +158,8 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
 
 Kurssiversion ydin on yksittäinen harjoituskierros. Oskun haaste ja Vaikeat laskut käyttävät
 samaa arvontaa kuin sekaharjoittelu. Päivän harjoitus on kymmenen satunnaisen laskun kierros.
-Tässä kokeiluhaarassa Opi on käytettävissä. Pikahaaste ja Mestarikoe näyttävät vielä
-valitut asetukset ja ilmoituksen tulevasta tilasta.
+Tässä kokeiluhaarassa Opi ja Pikahaaste ovat käytettävissä. Mestarikoe näyttää vielä
+valitun kertotaulun ja ilmoituksen tulevasta tilasta.
 
 Version 2.0 suunnitelmiin kuuluvat seuraavat kokonaisuudet.
 

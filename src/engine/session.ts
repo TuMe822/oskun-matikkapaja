@@ -56,6 +56,11 @@ export function createSession({ picker, length, maxTries = 1, now = Date.now }: 
       return solvedCount
     },
 
+    /** Exclude the previous problem's feedback from the next answer time. */
+    markShown(): void {
+      if (!finished && tries === 0) shownAt = now()
+    },
+
     /** Counts a hint for the current problem; returns the hint level 1–3 */
     requestHint(): number {
       if (!finished) hints = Math.min(hints + 1, MAX_HINTS)
@@ -79,7 +84,8 @@ export function createSession({ picker, length, maxTries = 1, now = Date.now }: 
         hintsUsed: hints,
         tryNumber: tries,
         final,
-        timeMs: answeredAt - shownAt,
+        // The device clock may have moved back since the problem appeared.
+        timeMs: Math.max(0, answeredAt - shownAt),
         answeredAt,
       }
       attempts.push(attempt)

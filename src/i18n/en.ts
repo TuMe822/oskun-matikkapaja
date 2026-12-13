@@ -53,6 +53,12 @@ export const en: Messages = {
     resultsPoints: '{n} points',
     again: 'Practise again',
   },
+  speed: {
+    remaining: 'Time left',
+    finished: 'Time’s up!',
+    empty: '0 sums completed',
+    again: 'Play again · {time}',
+  },
   learn: {
     factor: 'How many groups of {b}?',
     choose: 'Choose an explanation',

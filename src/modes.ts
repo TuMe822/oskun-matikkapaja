@@ -21,6 +21,7 @@ export const MODES: Record<ModeId, ModeConfig> = {
 export const TABLES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const
 export const COUNTS = [10, 20] as const
 export const TIMES = [30, 60, 120] as const
+export const DEFAULT_TIME = TIMES[1]
 
 export function isModeId(value: string | null): value is ModeId {
   return value !== null && (MODE_IDS as readonly string[]).includes(value)
@@ -29,6 +30,17 @@ export function isModeId(value: string | null): value is ModeId {
 export interface PracticePlan {
   tables: number[]
   count: number
+}
+
+export interface SpeedPlan {
+  tables: number[]
+  seconds: (typeof TIMES)[number]
+}
+
+export function speedPlan(params: URLSearchParams): SpeedPlan {
+  const value = params.get('time')
+  const seconds = TIMES.find((time) => String(time) === value) ?? DEFAULT_TIME
+  return { tables: [...TABLES], seconds }
 }
 
 /** A single-table mode needs a valid choice even on a direct visit. */

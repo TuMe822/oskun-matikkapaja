@@ -16,6 +16,23 @@
   white-space: nowrap;
 }
 
+.practice--timed .practice-top {
+  position: sticky;
+  top: var(--safe-top);
+  background: var(--color-bg);
+}
+
+.countdown {
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .equation {
   display: flex;
   align-items: center;
@@ -122,6 +139,16 @@
   .practice .osku { width: 52px; }
   .practice .bubble { padding: 6px 8px; }
   .key { min-height: clamp(var(--tap-min), 9dvh, 64px); }
+}
+
+/* Keep the timer and OK visible together during a long retry hint. */
+@media (max-width: 699px) and (max-height: 640px) {
+  .page.practice--timed,
+  .practice--timed .keypad,
+  .practice--timed .coach { gap: 6px; }
+  .practice--timed .osku { width: 44px; }
+  .practice--timed .bubble { font-size: 1rem; line-height: 1.25; }
+  .practice--timed .key { min-height: var(--tap-min); }
 }
 
 @media (hover: hover) {

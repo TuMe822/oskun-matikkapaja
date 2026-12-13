@@ -51,6 +51,12 @@ export const fi = {
     resultsPoints: '{n} pistettä',
     again: 'Harjoittele uudestaan',
   },
+  speed: {
+    remaining: 'Aikaa jäljellä',
+    finished: 'Aika loppui!',
+    empty: '0 laskua valmiina',
+    again: 'Uusi pikahaaste · {time}',
+  },
   learn: {
     factor: 'Montako kertaa {b}?',
     choose: 'Valitse selitys',

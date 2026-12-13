@@ -47,6 +47,30 @@ describe('createSession', () => {
     expect(session.submit('21')?.attempt.timeMs).toBe(3500)
   })
 
+  it('keeps elapsed time nonnegative after a clock correction', () => {
+    const session = createSession({ picker: fixedPicker, length: 1, now: clock(60_000, 1000) })
+    expect(session.submit('21')?.attempt).toMatchObject({ timeMs: 0, answeredAt: 1000 })
+  })
+
+  it('excludes feedback and waiting for Continue from the next answer time', () => {
+    let time = 0
+    const session = createSession({ picker: fixedPicker, maxTries: 2, now: () => time })
+    time = 1000
+    session.submit('21')
+    time += 900
+    session.markShown()
+    time += 2000
+    session.submit('0')
+    time += 500
+    session.submit('0')
+    time += 8000
+    session.markShown()
+    time += 3000
+    session.submit('21')
+    expect(session.attempts.map((attempt) => attempt.timeMs)).toEqual([1000, 2000, 500, 3000])
+    expect(session.attempts.at(-1)?.answeredAt).toBe(15400)
+  })
+
   it('runs until finished when no length is given', () => {
     const session = createSession({ picker: fixedPicker })
     for (let i = 0; i < 50; i++) session.submit('21')

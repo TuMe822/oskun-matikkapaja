@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useReducer, useState } from 'react'
+import { useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Icon } from '../components/Icon'
 import { Keypad } from '../components/Keypad'
@@ -7,7 +7,8 @@ import { hintText } from '../components/hintText'
 import { createBagPicker, createSession, hintFor, MAX_HINTS, problemsFor, type Picker, type Problem } from '../engine'
 import { useI18n } from '../i18n/context'
 import { format } from '../i18n/format'
-import type { PracticePlan } from '../modes'
+import type { PracticePlan, SpeedPlan } from '../modes'
+import { useCountdown } from './useCountdown'
 import './Practice.css'
 
 const MAX_DIGITS = 3
@@ -21,7 +22,7 @@ type Feedback =
 
 interface Props {
   title: string
-  plan: PracticePlan
+  plan: PracticePlan | SpeedPlan
   createPicker?: (pool: readonly Problem[]) => Picker
   onAgain: () => void
   againLabel?: string
@@ -29,36 +30,53 @@ interface Props {
 
 export function Practice({ title, plan, createPicker = createBagPicker, onAgain, againLabel }: Props) {
   const { t } = useI18n()
+  const count = 'count' in plan ? plan.count : undefined
+  const seconds = 'seconds' in plan ? plan.seconds : undefined
   // Created once; methods are called from event handlers only
   const [session] = useState(() =>
-    createSession({ picker: createPicker(problemsFor(plan.tables)), length: plan.count, maxTries: 2 }),
+    createSession({ picker: createPicker(problemsFor(plan.tables)), length: count, maxTries: 2 }),
   )
+  const { remaining, canPlay } = useCountdown(session, seconds)
   const [, rerender] = useReducer((n: number) => n + 1, 0)
   const [input, setInput] = useState('')
   const [feedback, setFeedback] = useState<Feedback>({ kind: 'none' })
+  const locked = feedback.kind === 'correct' || feedback.kind === 'reveal'
+  const showResults = remaining === 0 || (session.finished && feedback.kind === 'none')
+  const resultTitle = useRef<HTMLHeadingElement>(null)
+
+  useLayoutEffect(() => {
+    if (seconds === undefined) return
+    document.documentElement.scrollTop = 0
+    if (showResults) resultTitle.current?.focus({ preventScroll: true })
+  }, [seconds, showResults])
+
+  const proceed = () => {
+    if (!canPlay()) return
+    session.markShown()
+    setFeedback({ kind: 'none' })
+  }
 
   // A correct answer stays on screen for a moment, then the next problem
+  const advance = useEffectEvent(proceed)
   useEffect(() => {
-    if (feedback.kind !== 'correct') return
-    const timer = setTimeout(() => setFeedback({ kind: 'none' }), CORRECT_PAUSE_MS)
+    if (showResults || feedback.kind !== 'correct') return
+    const timer = setTimeout(() => advance(), CORRECT_PAUSE_MS)
     return () => clearTimeout(timer)
-  }, [feedback])
-
-  const locked = feedback.kind === 'correct' || feedback.kind === 'reveal'
-  const showResults = session.finished && feedback.kind === 'none'
+  }, [feedback, showResults])
 
   const addDigit = (digit: string) => {
-    if (!locked) setInput((current) => (current.length < MAX_DIGITS ? current + digit : current))
+    if (canPlay() && !locked) setInput((current) => (current.length < MAX_DIGITS ? current + digit : current))
   }
   const erase = () => {
-    if (!locked) setInput((current) => current.slice(0, -1))
+    if (canPlay() && !locked) setInput((current) => current.slice(0, -1))
   }
   const askHint = () => {
+    if (!canPlay() || locked) return
     session.requestHint()
     rerender()
   }
   const submit = () => {
-    if (locked) return
+    if (!canPlay() || locked) return
     const shown = session.current
     const result = session.submit(input)
     if (!result) return
@@ -73,7 +91,6 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
     }
     rerender()
   }
-  const proceed = () => setFeedback({ kind: 'none' })
 
   // Physical keyboard works too (desktop, iPad keyboard case)
   const onKey = useEffectEvent((event: KeyboardEvent) => {
@@ -94,19 +111,26 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
 
   if (showResults) {
     const summary = session.summary()
+    const score = summary.total === 0
+      ? t.speed.empty
+      : format(t.play.resultsScore, { correct: summary.correct, total: summary.total })
+    const again = seconds === undefined
+      ? againLabel ?? t.play.again
+      : format(t.speed.again, { time: format(t.options.timeValue, { n: seconds }) })
     return (
       <main className="page results">
         <div className="hero">
           <Osku size="lg" />
-          <h1>{t.play.resultsTitle}</h1>
+          <h1 ref={resultTitle} tabIndex={seconds === undefined ? undefined : -1}>
+            {seconds === undefined ? t.play.resultsTitle : t.speed.finished}
+          </h1>
         </div>
         <p className="bubble">
-          {format(t.play.resultsScore, { correct: summary.correct, total: summary.total })} ·{' '}
-          {format(t.play.resultsPoints, { n: summary.points })}
+          {score} · {format(t.play.resultsPoints, { n: summary.points })}
         </p>
         <div className="action-bar">
           <button type="button" className="button button--secondary" onClick={onAgain}>
-            {againLabel ?? t.play.again}
+            {again}
           </button>
           <Link className="button" to="/">
             {t.play.home}
@@ -118,7 +142,7 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
 
   const problem = feedback.kind === 'correct' || feedback.kind === 'reveal' ? feedback.problem : session.current
   const hint = locked ? null : hintFor(problem, session.hintsUsed)
-  const step = Math.min(session.completed + (locked ? 0 : 1), plan.count)
+  const step = session.completed + (locked ? 0 : 1)
 
   let message: string
   if (feedback.kind === 'correct') message = t.play.praise[session.completed % t.play.praise.length]
@@ -127,13 +151,19 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
   else message = hint ? '' : t.play.ready
 
   return (
-    <main className="page practice">
+    <main className={seconds === undefined ? 'page practice' : 'page practice practice--timed'}>
       <header className="practice-top">
         <Link className="icon-button" to="/" aria-label={t.play.quit}>
           <Icon name="close" />
         </Link>
         <h1>{title}</h1>
-        <span className="progress-text">{format(t.play.progress, { n: step, total: plan.count })}</span>
+        {'count' in plan ? (
+          <span className="progress-text">{format(t.play.progress, { n: step, total: plan.count })}</span>
+        ) : (
+          <span className="countdown" role="timer" aria-label={t.speed.remaining}>
+            {format(t.options.timeValue, { n: remaining ?? plan.seconds })}
+          </span>
+        )}
       </header>
 
       <p className="equation">

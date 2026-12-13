@@ -4,7 +4,7 @@ import { ChoiceGroup } from '../components/ChoiceGroup'
 import { Icon } from '../components/Icon'
 import { format } from '../i18n/format'
 import { useI18n } from '../i18n/context'
-import { COUNTS, MODE_IDS, MODES, TABLES, TIMES, type ModeId } from '../modes'
+import { COUNTS, DEFAULT_TIME, MODE_IDS, MODES, TABLES, TIMES, type ModeId } from '../modes'
 
 export function ModeSelect() {
   const { t } = useI18n()
@@ -12,7 +12,7 @@ export function ModeSelect() {
   const [mode, setMode] = useState<ModeId>('practice')
   const [table, setTable] = useState<number>(TABLES[0])
   const [count, setCount] = useState<number>(COUNTS[0])
-  const [time, setTime] = useState<number>(TIMES[1])
+  const [time, setTime] = useState<number>(DEFAULT_TIME)
   const config = MODES[mode]
 
   const start = () => {
