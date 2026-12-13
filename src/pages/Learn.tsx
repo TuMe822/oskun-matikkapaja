@@ -87,7 +87,7 @@ export function Learn({ table }: { table: number }) {
   if (trying) {
     return (
       <Practice
-        title={t.modes.learn.name}
+        mode="learn"
         plan={{ tables: [table], count: MAX_FACTOR }}
         createPicker={createOrderedPicker}
         onAgain={() => setTrying(false)}

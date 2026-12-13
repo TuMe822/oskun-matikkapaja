@@ -372,11 +372,6 @@ button:disabled {
   color: #fff;
 }
 
-.summary {
-  margin: 0;
-  padding-left: 1.2em;
-}
-
 /* Tablet (iPad portrait 768px+) */
 @media (min-width: 700px) {
   body { font-size: 1.125rem; }

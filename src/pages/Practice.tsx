@@ -4,10 +4,12 @@ import { Icon } from '../components/Icon'
 import { Keypad } from '../components/Keypad'
 import { Osku } from '../components/Osku'
 import { hintText } from '../components/hintText'
-import { createBagPicker, createSession, hintFor, MAX_HINTS, problemsFor, type Picker, type Problem } from '../engine'
+import {
+  createBagPicker, createSession, hintFor, MAX_HINTS, problemKey, problemsFor, type Picker, type Problem,
+} from '../engine'
 import { useI18n } from '../i18n/context'
 import { format } from '../i18n/format'
-import type { PracticePlan, SpeedPlan } from '../modes'
+import type { ModeId, PracticePlan, SpeedPlan } from '../modes'
 import { useCountdown } from './useCountdown'
 import './Practice.css'
 
@@ -21,20 +23,21 @@ type Feedback =
   | { kind: 'reveal'; problem: Problem }
 
 interface Props {
-  title: string
+  mode: ModeId
   plan: PracticePlan | SpeedPlan
   createPicker?: (pool: readonly Problem[]) => Picker
   onAgain: () => void
   againLabel?: string
 }
 
-export function Practice({ title, plan, createPicker = createBagPicker, onAgain, againLabel }: Props) {
+export function Practice({ mode, plan, createPicker = createBagPicker, onAgain, againLabel }: Props) {
   const { t } = useI18n()
+  const mastery = mode === 'mastery'
   const count = 'count' in plan ? plan.count : undefined
   const seconds = 'seconds' in plan ? plan.seconds : undefined
   // Created once; methods are called from event handlers only
   const [session] = useState(() =>
-    createSession({ picker: createPicker(problemsFor(plan.tables)), length: count, maxTries: 2 }),
+    createSession({ picker: createPicker(problemsFor(plan.tables)), length: count, maxTries: mastery ? 1 : 2 }),
   )
   const { remaining, canPlay } = useCountdown(session, seconds)
   const [, rerender] = useReducer((n: number) => n + 1, 0)
@@ -45,10 +48,10 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
   const resultTitle = useRef<HTMLHeadingElement>(null)
 
   useLayoutEffect(() => {
-    if (seconds === undefined) return
+    if (!mastery && seconds === undefined) return
     document.documentElement.scrollTop = 0
     if (showResults) resultTitle.current?.focus({ preventScroll: true })
-  }, [seconds, showResults])
+  }, [mastery, seconds, showResults])
 
   const proceed = () => {
     if (!canPlay()) return
@@ -71,7 +74,7 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
     if (canPlay() && !locked) setInput((current) => current.slice(0, -1))
   }
   const askHint = () => {
-    if (!canPlay() || locked) return
+    if (mastery || !canPlay() || locked) return
     session.requestHint()
     rerender()
   }
@@ -81,6 +84,8 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
     const result = session.submit(input)
     if (!result) return
     setInput('')
+    // In a test, advance identically for correct and incorrect answers.
+    if (mastery) return
     if (result.attempt.correct) {
       setFeedback({ kind: 'correct', problem: shown })
     } else if (result.retry) {
@@ -97,6 +102,7 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
     if (/^\d$/.test(event.key)) addDigit(event.key)
     else if (event.key === 'Backspace') erase()
     else if (event.key === 'Enter') {
+      if (event.target instanceof HTMLAnchorElement) return
       event.preventDefault()
       if (feedback.kind === 'reveal') proceed()
       else submit()
@@ -114,20 +120,38 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
     const score = summary.total === 0
       ? t.speed.empty
       : format(t.play.resultsScore, { correct: summary.correct, total: summary.total })
-    const again = seconds === undefined
-      ? againLabel ?? t.play.again
-      : format(t.speed.again, { time: format(t.options.timeValue, { n: seconds }) })
+    const missed = mastery ? session.attempts.filter((attempt) => !attempt.correct) : []
+    let heading = t.play.resultsTitle
+    let again = againLabel ?? t.play.again
+    if (seconds !== undefined) {
+      heading = t.speed.finished
+      again = format(t.speed.again, { time: format(t.options.timeValue, { n: seconds }) })
+    } else if (mastery) {
+      heading = missed.length ? t.mastery.finished : t.mastery.perfect
+      again = t.mastery.again
+    }
     return (
-      <main className="page results">
+      <main className={mastery ? 'page results results--mastery' : 'page results'}>
         <div className="hero">
-          <Osku size="lg" />
-          <h1 ref={resultTitle} tabIndex={seconds === undefined ? undefined : -1}>
-            {seconds === undefined ? t.play.resultsTitle : t.speed.finished}
+          {!mastery && <Osku size="lg" />}
+          <h1 ref={resultTitle} tabIndex={mastery || seconds !== undefined ? -1 : undefined}>
+            {heading}
           </h1>
         </div>
         <p className="bubble">
+          {mastery && <span className="bubble__line">{format(t.play.tableValue, { n: plan.tables[0] })}</span>}
           {score} · {format(t.play.resultsPoints, { n: summary.points })}
         </p>
+        {missed.length > 0 && (
+          <section className="card mastery-review">
+            <h2>{t.mastery.review}</h2>
+            <ul role="list">
+              {missed.map(({ problem }) => (
+                <li key={problemKey(problem)}>{format(t.learn.equation, { ...problem })}</li>
+              ))}
+            </ul>
+          </section>
+        )}
         <div className="action-bar">
           <button type="button" className="button button--secondary" onClick={onAgain}>
             {again}
@@ -135,6 +159,7 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
           <Link className="button" to="/">
             {t.play.home}
           </Link>
+          {mastery && <Osku size="md" />}
         </div>
       </main>
     )
@@ -145,7 +170,8 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
   const step = session.completed + (locked ? 0 : 1)
 
   let message: string
-  if (feedback.kind === 'correct') message = t.play.praise[session.completed % t.play.praise.length]
+  if (mastery) message = t.mastery.instructions
+  else if (feedback.kind === 'correct') message = t.play.praise[session.completed % t.play.praise.length]
   else if (feedback.kind === 'reveal') message = format(t.play.reveal, { answer: feedback.problem.answer })
   else if (feedback.kind === 'retry') message = t.play.retry
   else message = hint ? '' : t.play.ready
@@ -156,7 +182,7 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
         <Link className="icon-button" to="/" aria-label={t.play.quit}>
           <Icon name="close" />
         </Link>
-        <h1>{title}</h1>
+        <h1>{t.modes[mode].name}</h1>
         {'count' in plan ? (
           <span className="progress-text">{format(t.play.progress, { n: step, total: plan.count })}</span>
         ) : (
@@ -167,7 +193,7 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
       </header>
 
       <p className="equation">
-        <span>
+        <span aria-live={mastery ? 'polite' : undefined} aria-atomic={mastery || undefined}>
           {problem.a} × {problem.b} =
         </span>
         <span className={input ? 'answer-box' : 'answer-box answer-box--empty'} aria-label={t.play.answer}>
@@ -187,7 +213,7 @@ export function Practice({ title, plan, createPicker = createBagPicker, onAgain,
         <button type="button" onClick={proceed}>
           {t.play.next}
         </button>
-      ) : (
+      ) : !mastery && (
         <button
           type="button"
           className="button button--secondary"

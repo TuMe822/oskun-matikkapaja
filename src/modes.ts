@@ -1,3 +1,5 @@
+import { MAX_FACTOR } from './engine'
+
 export const MODE_IDS = ['learn', 'practice', 'mixed', 'challenge', 'speed', 'tricky', 'daily', 'mastery'] as const
 
 export type ModeId = (typeof MODE_IDS)[number]
@@ -47,6 +49,11 @@ export function speedPlan(params: URLSearchParams): SpeedPlan {
 export function selectedTable(params: URLSearchParams): number {
   const value = params.get('table')
   return TABLES.find((table) => String(table) === value) ?? TABLES[0]
+}
+
+/** A test always covers the entire chosen table once. */
+export function masteryPlan(params: URLSearchParams): PracticePlan {
+  return { tables: [selectedTable(params)], count: MAX_FACTOR }
 }
 
 /** Modes with their own view return null. */

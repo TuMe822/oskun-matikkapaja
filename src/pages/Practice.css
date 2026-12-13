@@ -124,6 +124,50 @@
   gap: 12px;
 }
 
+/* Keep both actions away from a second tap on the final OK key. */
+.results--mastery .action-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  width: 100%;
+  max-width: 520px;
+  align-self: center;
+}
+
+.results--mastery .action-bar .osku {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  place-self: center;
+  width: min(90%, 110px);
+}
+
+.results--mastery .button {
+  padding: 0 8px;
+}
+
+.mastery-review h2 {
+  margin: 0 0 8px;
+}
+
+.mastery-review ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8em, 100%), 1fr));
+  gap: 4px 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+@media (max-width: 360px) {
+  .card.mastery-review {
+    padding: 12px 8px;
+    font-size: 1rem;
+  }
+
+  .mastery-review ul { column-gap: 6px; }
+}
+
 /* Leave room for both two-digit factors and a three-digit answer. */
 @media (max-width: 520px) {
   .equation {

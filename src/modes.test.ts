@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { practicePlan, speedPlan, TABLES } from './modes'
+import { masteryPlan, practicePlan, speedPlan, TABLES } from './modes'
 
 const params = (query: string) => new URLSearchParams(query)
+
+describe('masteryPlan', () => {
+  it.each(TABLES)('tests table %i once regardless of count and time', (table) => {
+    expect(masteryPlan(params(`table=${table}&count=20&time=30`))).toEqual({ tables: [table], count: 10 })
+  })
+
+  it.each(['', 'table=0', 'table=11', 'table=2.5', 'table=1e1', 'table=nope'])(
+    'uses the menu default for "%s"',
+    (query) => expect(masteryPlan(params(query))).toEqual({ tables: [1], count: 10 }),
+  )
+})
 
 describe('speedPlan', () => {
   it.each([30, 60, 120])('uses all tables and a %i second limit regardless of other choices', (seconds) => {

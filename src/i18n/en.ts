@@ -34,7 +34,6 @@ export const en: Messages = {
   },
   play: {
     tableValue: '{n} times table',
-    comingSoon: 'This mode is built later. Your choices:',
     home: 'Home',
     progress: '{n} / {total}',
     quit: 'Quit',
@@ -58,6 +57,13 @@ export const en: Messages = {
     finished: 'Time’s up!',
     empty: '0 sums completed',
     again: 'Play again · {time}',
+  },
+  mastery: {
+    instructions: 'One try per sum, no hints. Press OK when you’re ready. We’ll check your answers at the end.',
+    finished: 'Test complete!',
+    perfect: 'All correct!',
+    review: 'Let’s review',
+    again: 'Try again',
   },
   learn: {
     factor: 'How many groups of {b}?',

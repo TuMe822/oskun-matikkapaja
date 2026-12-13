@@ -76,6 +76,21 @@ näkyvissä. Myös kahteen virheeseen päättynyt lasku on valmis. Keskeneräine
 jää tuloksen ulkopuolelle. **Uusi pikahaaste** aloittaa samanpituisen kierroksen
 nollasta.
 
+### Mestarikoe tässä kokeiluhaarassa
+
+Valitse **Mestarikoe**, kertotaulu ja **Aloita**. Saat taulun kaikki kymmenen laskua
+kerran sekoitetussa järjestyksessä. Voit miettiä rauhassa ilman aikarajaa ja korjata
+vastaustasi ennen kuin painat **OK** tai Enteriä.
+
+Kokeessa harjoittelun vihjeet ja toinen yritys jäävät pois, jotta pääset kokeilemaan,
+mitkä laskut sujuvat jo omin avuin. Jokainen lähetetty vastaus vie heti eteenpäin.
+Tyhjä vastaus ei kuluta yritystä.
+
+Lopussa näet oikeiden vastausten määrän ja pisteet. Oikeasta vastauksesta saa 10 pistettä
+ja väärästä 0. **Kerrataan vielä** näyttää ne laskut oikeine vastauksineen, joita kannattaa
+harjoitella. Kun kaikki menivät oikein, Osku kertoo siitä. Tulos koskee tätä kierrosta.
+**Uusi koe** sekoittaa saman taulun laskut uudelleen ja aloittaa pisteet nollasta.
+
 ## Kehitys
 
 Käytä Node.js 22:ta ja npm:ää. Aja komennot projektin juurihakemistossa.
@@ -100,7 +115,7 @@ flowchart TD
     Modes -->|Aloita| Play
     Play -->|Opi| Learn[Esimerkit]
     Learn -->|Kokeile itse| Practice
-    Play -->|practicePlan tai speedPlan| Practice[Harjoitusnäkymä]
+    Play -->|practicePlan, speedPlan tai masteryPlan| Practice[Harjoitusnäkymä]
     Practice -->|Vastaus tai vihjepyyntö| Session[Harjoitusistunto]
     Practice -->|Pikahaasteen aika loppuu| Session
     Session -->|Pyyntö| Picker[Laskujen valinta]
@@ -151,6 +166,8 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
   kierroksen etenemisen sekä paluun tuloksista esimerkkeihin.
 - Pikahaasteen testit tarkistavat muun muassa aikavalinnat, vastaamisen aikarajalla,
   ajan loppumisen kesken palautteen tai uusintayrityksen, taustalta paluun ja uuden kierroksen.
+- Mestarikokeessa testataan taulun kattavuus, yksi yritys laskua kohti, vihjeiden puuttuminen,
+  palautteen ajoitus, kerrattavat laskut, pisteytys ja uusi koe. Testeissä käytetään molempia kieliä.
 - [GitHub Actions](.github/workflows/ci.yml) ajaa komennot `npm ci`, `npm run lint`,
   `npm test` ja `npm run build` main-haaran pushien ja pull requestien yhteydessä.
 
@@ -158,8 +175,8 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
 
 Kurssiversion ydin on yksittäinen harjoituskierros. Oskun haaste ja Vaikeat laskut käyttävät
 samaa arvontaa kuin sekaharjoittelu. Päivän harjoitus on kymmenen satunnaisen laskun kierros.
-Tässä kokeiluhaarassa Opi ja Pikahaaste ovat käytettävissä. Mestarikoe näyttää vielä
-valitun kertotaulun ja ilmoituksen tulevasta tilasta.
+Tässä kokeiluhaarassa myös Opi, Pikahaaste ja Mestarikoe ovat käytettävissä.
+Kierrosten välinen tuloshistoria ja mukautuva laskujen valinta ovat vielä kesken.
 
 Version 2.0 suunnitelmiin kuuluvat seuraavat kokonaisuudet.
 

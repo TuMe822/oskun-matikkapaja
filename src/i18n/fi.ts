@@ -32,7 +32,6 @@ export const fi = {
   },
   play: {
     tableValue: '{n}:n kertotaulu',
-    comingSoon: 'Tämä pelitila rakennetaan myöhemmin. Valintasi:',
     home: 'Etusivulle',
     progress: '{n} / {total}',
     quit: 'Lopeta',
@@ -56,6 +55,13 @@ export const fi = {
     finished: 'Aika loppui!',
     empty: '0 laskua valmiina',
     again: 'Uusi pikahaaste · {time}',
+  },
+  mastery: {
+    instructions: 'Yksi yritys ilman vihjeitä. Paina OK, kun olet valmis. Katsotaan vastaukset lopuksi.',
+    finished: 'Koe valmis!',
+    perfect: 'Kaikki oikein!',
+    review: 'Kerrataan vielä',
+    again: 'Uusi koe',
   },
   learn: {
     factor: 'Montako kertaa {b}?',
