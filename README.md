@@ -1,16 +1,128 @@
 # Oskun Matikkapaja 1.0
 
-Kertotaulujen harjoittelusovellus lapsille (suomi ja englanti).
-SAMK-ohjelmistokehityskurssin projekti, Tuomas Alanko.
+Oskun Matikkapajassa lapsi harjoittelee kertotauluja 1–10 omaan tahtiin. Kun lasku tuntuu
+vaikealta, Osku näyttää eri tapoja ratkaista se. Sovellus toimii selaimessa suomeksi ja
+englanniksi ilman kirjautumista.
+
+**Tuomas Alanko** · SAMKin ohjelmistokehityskurssin yksilöprojekti
+
+[Avaa Matikkapaja](https://3lm.fi/matikkapaja/) ·
+[GitHub Projects](https://github.com/users/TuMe822/projects/5) ·
+[Figma-prototyyppi](https://www.figma.com/proto/1mNLzMm8b4ABe2STs6FAGT/Oskun-Matikkapaja-1.0-%E2%80%93-prototyyppi?scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&node-id=4-2&starting-point-node-id=4%3A2&show-proto-sidebar=1) ·
+[Vanha versio 0.3.3](https://3lm.fi/matikkapaja-old/)
+
+![Etusivulla voi vaihtaa kieltä, aloittaa päivän harjoituksen tai valita oman harjoituksen.](docs/etusivu.png)
+
+Osku-hahmo © Tuomas Alanko
+
+## Käyttöohje
+
+1. Valitse etusivulta **FI** tai **EN**. Voit aloittaa heti painamalla **Päivän harjoitus**.
+   Saat kymmenen laskua eri kertotauluista.
+2. Jos haluat harjoitella tiettyä kertotaulua, paina **Valitse harjoitus** ja valitse
+   **Harjoittele**. Valitse esimerkiksi 7:n kertotaulu ja 10 laskua. Paina **Aloita**.
+   **Sekaharjoittelu** arpoo laskut kaikista tauluista.
+3. Näppäile vastaus ja paina **OK**. Voit myös kirjoittaa vastauksen näppäimistöllä ja painaa
+   Enteriä. Voit poistaa viimeisen numeron pyyhintäpainikkeella tai Backspace-näppäimellä.
+4. Jos tarvitset apua, paina **Vihje**. Esimerkiksi laskussa 3 × 7 Osku näyttää ensin
+   yhteenlaskun 7 + 7 + 7. Lisää apua saat painamalla **Seuraava vihje**.
+5. Ensimmäisen virheen jälkeen saat yrittää uudestaan vihjeen kanssa. Toisen virheen jälkeen
+   Osku näyttää oikean vastauksen. Kun olet valmis, paina **Jatka**.
+6. Lopussa näet oikeiden vastausten määrän ja pisteet. **Harjoittele uudestaan** aloittaa
+   uuden kierroksen samoilla asetuksilla. **Etusivulle** vie takaisin alkuun.
+
+| Oikeaan vastaukseen käytetyt vihjeet | 0 | 1 | 2 | 3 |
+|---|---:|---:|---:|---:|
+| Pisteet | 10 | 7 | 5 | 3 |
+
+Kahden virheen jälkeen laskusta saa nolla pistettä. Jokainen lasku lasketaan tulokseen kerran.
+
+**Tietojen säilyminen.** Vastaukset säilyvät vain harjoituksen ajan. Sivun lataaminen uudelleen
+aloittaa harjoituksen alusta. Kielivalinta tallentuu selaimen paikalliseen tallennustilaan
+avaimella `om1-lang`, jos selain sallii sen. Ilman tallennettua valintaa englanninkielinen
+selain avaa sovelluksen englanniksi ja muut selaimet suomeksi.
 
 ## Kehitys
 
-    npm install
+Käytä Node.js 22:ta ja npm:ää. Aja komennot projektin juurihakemistossa.
+
+    npm ci               # asenna package-lock.jsonin mukaiset riippuvuudet
     npm run dev          # http://localhost:5173/matikkapaja/
     npm test             # testit kerran
     npm run test:watch   # testit aina tallennettaessa
     npm run lint
     npm run build
+
+## Tekninen toteutus
+
+Sovellus on React 19:llä ja TypeScriptillä toteutettu selainsovellus. Vite rakentaa
+julkaistavat tiedostot hakemistoon `dist/`. React Router käyttää Viten määrittelemää
+peruspolkua `/matikkapaja/`, joten myös suorat linkit harjoituksiin toimivat sen alla.
+
+```mermaid
+flowchart TD
+    Home[Etusivu] -->|Valitse harjoitus| Modes[Tilan ja asetusten valinta]
+    Home -->|Päivän harjoitus| Play[Pelireitti]
+    Modes -->|Aloita| Play
+    Play -->|practicePlan| Practice[Harjoitusnäkymä]
+    Practice -->|Vastaus tai vihjepyyntö| Session[Harjoitusistunto]
+    Session -->|Pyyntö| Picker[Laskujen arvonta]
+    Picker -->|Seuraava lasku| Session
+    Session -->|Yritykset| Score[Pisteytys]
+    Score -->|Yhteenveto| Results[Tulossivu]
+    Results -->|Harjoittele uudestaan| Practice
+```
+
+| Sijainti | Tehtävä |
+|---|---|
+| [src/App.tsx](src/App.tsx) ja [src/pages/](src/pages/) | Reititys, etusivu, valinnat, harjoittelu ja tulokset |
+| [src/modes.ts](src/modes.ts) | Tilojen asetukset ja harjoituksen laskumäärän ja kertotaulujen tarkistus |
+| [src/components/](src/components/) | Osku, numeronäppäimistö, kuvakkeet, valintapainikkeet ja vihjetekstien muodostus |
+| [src/i18n/](src/i18n/) | Kielivalinta, suomen- ja englanninkieliset tekstit ja paikkamerkit |
+| [src/engine/](src/engine/) | Laskut, vastausten tarkistus, harjoitusistunto, vihjeet ja pisteet |
+
+### Oppimismoottori
+
+Moottorin [julkinen rajapinta](src/engine/index.ts) on puhdasta TypeScriptiä. Sillä ei ole
+riippuvuutta Reactista tai selaimen rajapinnoista.
+
+- **Laskujen valinta.** `Picker.next(history)` palauttaa seuraavan laskun. Nykyinen toteutus
+  sekoittaa laskut ja käy kaikki läpi ennen uutta sekoitusta. Myös kierrosten rajalla
+  vältetään saman laskun toistamista peräkkäin. Laskut 7 × 8 ja 8 × 7 kuuluvat eri tauluihin.
+- **Harjoitusistunto.** `createSession` luo tavallisen olion, jonka käyttöliittymä säilyttää
+  harjoituksen ajan. Tapahtumankäsittelijät vievät harjoitusta eteenpäin. Reactin uusi
+  renderöinti ei kuluta laskua tai yritystä.
+- **Vastausyritykset.** Jokaisesta kelvollisesta vastauksesta syntyy `Attempt`, johon kuuluvat
+  lasku, annettu vastaus, oikeellisuus, vihjeiden määrä, yritysnumero ja aikatiedot.
+  `final` merkitsee laskun viimeisen yrityksen. Näin uusintayritys ei kasvata laskumäärää.
+
+## Testaus
+
+`npm test` ajaa Vitestillä moottorin ja käyttöliittymän testit. Yksittäistä osaa voi testata
+esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
+
+- Moottorin testit tarkistavat muun muassa kertotaulujen rajat, syötteet, arvonnan,
+  vihjeiden vaikutuksen pisteisiin ja uusintayritykset. Arvontaa kokeillaan 50 eri siemenellä.
+- Testing Libraryn ja jsdomin avulla testataan harjoituksen aloittamista, näppäimistöä,
+  palautetta, tulossivua ja kielivalintaa myös silloin, kun tallennus on estetty.
+- [GitHub Actions](.github/workflows/ci.yml) ajaa komennot `npm ci`, `npm run lint`,
+  `npm test` ja `npm run build` main-haaran pushien ja pull requestien yhteydessä.
+
+## Kurssiversion rajaus ja jatkokehitys
+
+Kurssiversion ydin on yksittäinen harjoituskierros. Oskun haaste ja Vaikeat laskut käyttävät
+samaa arvontaa kuin sekaharjoittelu. Päivän harjoitus on kymmenen satunnaisen laskun kierros.
+Opi, Pikahaaste ja Mestarikoe näyttävät vasta valitut asetukset ja ilmoituksen tulevasta tilasta.
+
+Version 2.0 suunnitelmiin kuuluvat seuraavat kokonaisuudet.
+
+- Puuttuvat pelitilat sekä harjoittelu, joka hyödyntää lapsen omia vastauksia,
+  vastausaikoja, vihjeitä ja aikaisempien suoritusten ajankohtia.
+- Käyttäjä- ja perhetilit, Node.js- ja SQLite-pohjainen REST API sekä tulosten synkronointi.
+- Offline-harjoittelu ja kotivalikkoon asennettava verkkosovellus (PWA).
+- Kokemuspisteet, saavutukset ja osaamiskartta sekä selaintestit Playwrightilla.
+
+Myöhemmin voidaan selvittää myös kaupallisen version mahdollisuuksia.
 
 ## Julkaisu
 
@@ -22,7 +134,8 @@ Sovellus julkaistaan osoitteeseen https://3lm.fi/matikkapaja/ komennolla:
 Skripti julkaisee vain GitHubissa olevan `main`-haaran commitin ja ajaa ensin samat
 tarkistukset kuin CI. Jokainen julkaisu on omassa kansiossaan, ja käytössä oleva
 vaihdetaan symlinkillä. Viisi uusinta säilytetään. Käytössä oleva versio näkyy
-osoitteessa `/matikkapaja/version.txt`.
+osoitteessa [version.txt](https://3lm.fi/matikkapaja/version.txt). Tiedosto sisältää
+julkaistun Git-commitin lyhyen tunnisteen, jota voi verrata komennon `git rev-parse --short HEAD` tulokseen.
 
 Nginx-asetukset ovat tiedostossa `deploy/nginx.conf`. Palvelimelle ne asennetaan näin:
 
@@ -56,5 +169,7 @@ Opittu versiosta 0.3.x, jossa nämä aiheuttivat ongelmia kosketuslaitteilla:
 5. Ei pehmeää vieritystä (smooth scroll) ohjelmallisissa siirroissa.
 6. Ei `window.confirm`- tai `prompt`-ikkunoita: oma vahvistusikkuna.
 7. Kosketusalueet vähintään 48 px, tabletilla 56 px.
+8. Valittu pelitila pysyy valittuna, kun sitä napauttaa uudelleen.
+9. Aloita-painike pysyy näkyvissä pienellä näytöllä myös sivua vieritettäessä.
 
 Muutokset testataan oikealla iPadilla ja puhelimella, ei pelkästään selaimen laitenäkymässä.
