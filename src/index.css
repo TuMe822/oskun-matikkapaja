@@ -212,6 +212,26 @@ button:disabled {
   background: linear-gradient(to bottom, transparent, var(--color-bg) 16px);
 }
 
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.language {
+  display: flex;
+  gap: 6px;
+}
+
+.language .pill {
+  padding: 0 8px;
+}
+
+@media (max-width: 360px) {
+  .home-header h1 { font-size: 1.3rem; }
+}
+
 .page-header {
   display: flex;
   align-items: center;

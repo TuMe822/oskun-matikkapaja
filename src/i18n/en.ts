@@ -2,6 +2,11 @@ import type { Messages } from './fi'
 
 export const en: Messages = {
   appName: "Osku's Math Workshop",
+  language: {
+    label: 'Language',
+    fi: { short: 'FI', name: 'Suomi' },
+    en: { short: 'EN', name: 'English' },
+  },
   home: {
     oskuSays: "Hi! What shall we practise today? Today's practice is ready, or you can choose yourself.",
     daily: "Today's practice",

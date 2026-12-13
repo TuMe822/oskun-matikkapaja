@@ -7,7 +7,7 @@ import { I18nProvider } from './i18n/I18nProvider'
 function renderAt(path: string) {
   render(
     <MemoryRouter initialEntries={[path]}>
-      <I18nProvider>
+      <I18nProvider initialLang="fi">
         <App />
       </I18nProvider>
     </MemoryRouter>,

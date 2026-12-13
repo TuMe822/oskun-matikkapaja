@@ -1,5 +1,10 @@
 export const fi = {
   appName: 'Oskun Matikkapaja',
+  language: {
+    label: 'Kieli',
+    fi: { short: 'FI', name: 'Suomi' },
+    en: { short: 'EN', name: 'English' },
+  },
   home: {
     oskuSays: 'Hei! Mitä harjoitellaan tänään? Päivän harjoitus on valmiina, tai voit valita itse.',
     daily: 'Päivän harjoitus',
