@@ -7,7 +7,7 @@ import { I18nProvider } from '../i18n/I18nProvider'
 function renderAt(path: string) {
   render(
     <MemoryRouter initialEntries={[path]}>
-      <I18nProvider>
+      <I18nProvider initialLang="fi">
         <App />
       </I18nProvider>
     </MemoryRouter>,
@@ -89,6 +89,23 @@ describe('Practice', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Hienoa työtä!' })).toBeInTheDocument()
     expect(screen.getByText(/10 \/ 10 oikein/)).toBeInTheDocument()
     expect(screen.getByText(/100 pistettä/)).toBeInTheDocument()
+  })
+
+  it('lets Enter continue after the last reveal and activate controls on the results page', () => {
+    renderAt('/play?mode=practice&table=2&count=10')
+    for (let i = 0; i < 9; i++) {
+      answer(currentAnswer())
+      waitForNext()
+    }
+    answer(0)
+    answer(0)
+    expect(screen.getByRole('button', { name: 'Jatka' })).toBeInTheDocument()
+    fireEvent.keyDown(window, { key: 'Enter' })
+
+    // jsdom reports whether the browser's default action was allowed.
+    const again = screen.getByRole('button', { name: 'Harjoittele uudestaan' })
+    again.focus()
+    expect(fireEvent.keyDown(again, { key: 'Enter' })).toBe(true)
   })
 
   it('starts a fresh round from the results', () => {

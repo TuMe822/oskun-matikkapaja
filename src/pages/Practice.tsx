@@ -43,6 +43,7 @@ export function Practice({ title, plan, onAgain }: Props) {
   }, [feedback])
 
   const locked = feedback.kind === 'correct' || feedback.kind === 'reveal'
+  const showResults = session.finished && feedback.kind === 'none'
 
   const addDigit = (digit: string) => {
     if (!locked) setInput((current) => (current.length < MAX_DIGITS ? current + digit : current))
@@ -83,12 +84,13 @@ export function Practice({ title, plan, onAgain }: Props) {
     }
   })
   useEffect(() => {
+    if (showResults) return
     const listener = (event: KeyboardEvent) => onKey(event)
     window.addEventListener('keydown', listener)
     return () => window.removeEventListener('keydown', listener)
-  }, [])
+  }, [showResults])
 
-  if (session.finished && feedback.kind === 'none') {
+  if (showResults) {
     const summary = session.summary()
     return (
       <main className="page results">
