@@ -42,6 +42,26 @@ aloittaa harjoituksen alusta. Kielivalinta tallentuu selaimen paikalliseen talle
 avaimella `om1-lang`, jos selain sallii sen. Ilman tallennettua valintaa englanninkielinen
 selain avaa sovelluksen englanniksi ja muut selaimet suomeksi.
 
+### Opi tässä kokeiluhaarassa
+
+Valitse **Opi**, kertotaulu ja **Aloita**. Osku näyttää ensin esimerkiksi seiskan taulusta
+laskun 3 × 7 = 21. Voit vaihtaa ensimmäistä lukua välillä 1–10 ja tutkia samaa laskua
+kuudella tavalla.
+
+| Selitys | Esimerkki laskusta 3 × 7 |
+|---|---|
+| Ryhmät | Kolme ryhmää, kussakin seitsemän palloa |
+| Summa | 7 + 7 + 7 = 21 |
+| Hypyt | 0 → 7 → 14 → 21 |
+| Naapuri | 2 × 7 = 14, joten 14 + 7 = 21 |
+| Käännä | 7 × 3 = 21 |
+| Tarina | Osku kävelee 7 km päivässä ja kolmessa päivässä yhteensä 21 km. |
+
+Esimerkkejä voi katsella omaan tahtiin. **Kokeile itse** aloittaa valitun taulun kymmenen
+laskua järjestyksessä, esimerkiksi 1 × 7, 2 × 7 ja niin edelleen. Edellinen vastaus auttaa
+seuraavan laskun ratkaisemisessa. Vihjeet, palaute ja pisteet toimivat kuten Harjoittele-tilassa.
+Tuloksista pääset takaisin samaan esimerkkiin tai etusivulle.
+
 ## Kehitys
 
 Käytä Node.js 22:ta ja npm:ää. Aja komennot projektin juurihakemistossa.
@@ -64,13 +84,16 @@ flowchart TD
     Home[Etusivu] -->|Valitse harjoitus| Modes[Tilan ja asetusten valinta]
     Home -->|Päivän harjoitus| Play[Pelireitti]
     Modes -->|Aloita| Play
+    Play -->|Opi| Learn[Esimerkit]
+    Learn -->|Kokeile itse| Practice
     Play -->|practicePlan| Practice[Harjoitusnäkymä]
     Practice -->|Vastaus tai vihjepyyntö| Session[Harjoitusistunto]
-    Session -->|Pyyntö| Picker[Laskujen arvonta]
+    Session -->|Pyyntö| Picker[Laskujen valinta]
     Picker -->|Seuraava lasku| Session
     Session -->|Yritykset| Score[Pisteytys]
     Score -->|Yhteenveto| Results[Tulossivu]
     Results -->|Harjoittele uudestaan| Practice
+    Results -->|Takaisin esimerkkeihin| Learn
 ```
 
 | Sijainti | Tehtävä |
@@ -86,9 +109,10 @@ flowchart TD
 Moottorin [julkinen rajapinta](src/engine/index.ts) on puhdasta TypeScriptiä. Sillä ei ole
 riippuvuutta Reactista tai selaimen rajapinnoista.
 
-- **Laskujen valinta.** `Picker.next(history)` palauttaa seuraavan laskun. Nykyinen toteutus
+- **Laskujen valinta.** `Picker.next(history)` palauttaa seuraavan laskun. `createBagPicker`
   sekoittaa laskut ja käy kaikki läpi ennen uutta sekoitusta. Myös kierrosten rajalla
-  vältetään saman laskun toistamista peräkkäin. Laskut 7 × 8 ja 8 × 7 kuuluvat eri tauluihin.
+  vältetään saman laskun toistamista peräkkäin. Opi-tilan `createOrderedPicker` säilyttää
+  taulun järjestyksen. Laskut 7 × 8 ja 8 × 7 kuuluvat eri tauluihin.
 - **Harjoitusistunto.** `createSession` luo tavallisen olion, jonka käyttöliittymä säilyttää
   harjoituksen ajan. Tapahtumankäsittelijät vievät harjoitusta eteenpäin. Reactin uusi
   renderöinti ei kuluta laskua tai yritystä.
@@ -105,6 +129,8 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
   vihjeiden vaikutuksen pisteisiin ja uusintayritykset. Arvontaa kokeillaan 50 eri siemenellä.
 - Testing Libraryn ja jsdomin avulla testataan harjoituksen aloittamista, näppäimistöä,
   palautetta, tulossivua ja kielivalintaa myös silloin, kun tallennus on estetty.
+- Opi-tilan testit kattavat kuusi selitystapaa kaikissa tauluissa, suomen ja englannin,
+  kierroksen etenemisen sekä paluun tuloksista esimerkkeihin.
 - [GitHub Actions](.github/workflows/ci.yml) ajaa komennot `npm ci`, `npm run lint`,
   `npm test` ja `npm run build` main-haaran pushien ja pull requestien yhteydessä.
 
@@ -112,7 +138,8 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
 
 Kurssiversion ydin on yksittäinen harjoituskierros. Oskun haaste ja Vaikeat laskut käyttävät
 samaa arvontaa kuin sekaharjoittelu. Päivän harjoitus on kymmenen satunnaisen laskun kierros.
-Opi, Pikahaaste ja Mestarikoe näyttävät vasta valitut asetukset ja ilmoituksen tulevasta tilasta.
+Tässä kokeiluhaarassa Opi on käytettävissä. Pikahaaste ja Mestarikoe näyttävät vielä
+valitut asetukset ja ilmoituksen tulevasta tilasta.
 
 Version 2.0 suunnitelmiin kuuluvat seuraavat kokonaisuudet.
 

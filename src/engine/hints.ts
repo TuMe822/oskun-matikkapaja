@@ -9,6 +9,10 @@ export type Hint =
   | { level: 3; kind: 'count'; steps: number[] }
 
 /** Hint data only: the UI turns it into words in the chosen language */
+export function hintFor(problem: Problem, level: 1): Extract<Hint, { level: 1 }>
+export function hintFor(problem: Problem, level: 2): Extract<Hint, { level: 2 }>
+export function hintFor(problem: Problem, level: 3): Extract<Hint, { level: 3 }>
+export function hintFor(problem: Problem, level: number): Hint | null
 export function hintFor(problem: Problem, level: number): Hint | null {
   const { a, b } = problem
   if (level < 1) return null

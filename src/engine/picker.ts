@@ -2,6 +2,19 @@ import { problemKey } from './problems'
 import { shuffle } from './random'
 import type { Picker, Problem, Random } from './types'
 
+/** Keep neighbouring facts together when learning a table. */
+export function createOrderedPicker(pool: readonly Problem[]): Picker {
+  if (pool.length === 0) throw new RangeError('Problem pool is empty')
+  let index = 0
+  return {
+    next() {
+      const problem = pool[index]
+      index = (index + 1) % pool.length
+      return problem
+    },
+  }
+}
+
 /**
  * Shuffle bag: every problem once in random order before any repeat,
  * and never the same problem twice in a row.

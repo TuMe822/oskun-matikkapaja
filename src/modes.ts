@@ -31,10 +31,13 @@ export interface PracticePlan {
   count: number
 }
 
-/**
- * Settings for the basic practice view. Learn, speed and mastery get their
- * own views later, so they return null for now.
- */
+/** A single-table mode needs a valid choice even on a direct visit. */
+export function selectedTable(params: URLSearchParams): number {
+  const value = params.get('table')
+  return TABLES.find((table) => String(table) === value) ?? TABLES[0]
+}
+
+/** Modes with their own view return null. */
 export function practicePlan(mode: ModeId, params: URLSearchParams): PracticePlan | null {
   if (mode === 'learn' || mode === 'speed' || mode === 'mastery') return null
   const table = Number(params.get('table'))

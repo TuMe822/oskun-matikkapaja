@@ -118,8 +118,9 @@ describe('Practice', () => {
     expect(screen.getByText('1 / 10')).toBeInTheDocument()
   })
 
-  it('keeps the placeholder for modes that get their own view later', () => {
+  it('identifies the chosen table in the separate Learn view', () => {
     renderAt('/play?mode=learn&table=3')
     expect(screen.getByText('3:n kertotaulu')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Opi' })).toBeInTheDocument()
   })
 })

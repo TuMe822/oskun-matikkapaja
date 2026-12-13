@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createBagPicker } from './picker'
+import { createBagPicker, createOrderedPicker } from './picker'
 import { createProblem, problemKey, problemsFor } from './problems'
 import { seededRandom } from './random'
 
@@ -7,6 +7,18 @@ const draw = (count: number, pool = problemsFor([7]), seed = 1) => {
   const picker = createBagPicker(pool, seededRandom(seed))
   return Array.from({ length: count }, () => problemKey(picker.next([])))
 }
+
+describe('createOrderedPicker', () => {
+  it('follows the given order and starts over after the last problem', () => {
+    const pool = problemsFor([7])
+    const picker = createOrderedPicker(pool)
+    expect(Array.from({ length: 11 }, () => picker.next([]))).toEqual([...pool, pool[0]])
+  })
+
+  it('rejects an empty pool', () => {
+    expect(() => createOrderedPicker([])).toThrow(RangeError)
+  })
+})
 
 describe('createBagPicker', () => {
   it('uses every problem once before repeating any', () => {

@@ -4,7 +4,7 @@ import { Icon } from '../components/Icon'
 import { Keypad } from '../components/Keypad'
 import { Osku } from '../components/Osku'
 import { hintText } from '../components/hintText'
-import { createBagPicker, createSession, hintFor, MAX_HINTS, problemsFor, type Problem } from '../engine'
+import { createBagPicker, createSession, hintFor, MAX_HINTS, problemsFor, type Picker, type Problem } from '../engine'
 import { useI18n } from '../i18n/context'
 import { format } from '../i18n/format'
 import type { PracticePlan } from '../modes'
@@ -22,14 +22,16 @@ type Feedback =
 interface Props {
   title: string
   plan: PracticePlan
+  createPicker?: (pool: readonly Problem[]) => Picker
   onAgain: () => void
+  againLabel?: string
 }
 
-export function Practice({ title, plan, onAgain }: Props) {
+export function Practice({ title, plan, createPicker = createBagPicker, onAgain, againLabel }: Props) {
   const { t } = useI18n()
   // Created once; methods are called from event handlers only
   const [session] = useState(() =>
-    createSession({ picker: createBagPicker(problemsFor(plan.tables)), length: plan.count, maxTries: 2 }),
+    createSession({ picker: createPicker(problemsFor(plan.tables)), length: plan.count, maxTries: 2 }),
   )
   const [, rerender] = useReducer((n: number) => n + 1, 0)
   const [input, setInput] = useState('')
@@ -104,7 +106,7 @@ export function Practice({ title, plan, onAgain }: Props) {
         </p>
         <div className="action-bar">
           <button type="button" className="button button--secondary" onClick={onAgain}>
-            {t.play.again}
+            {againLabel ?? t.play.again}
           </button>
           <Link className="button" to="/">
             {t.play.home}

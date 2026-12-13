@@ -3,7 +3,8 @@ import { Link, Navigate, useSearchParams } from 'react-router'
 import { Osku } from '../components/Osku'
 import { format } from '../i18n/format'
 import { useI18n } from '../i18n/context'
-import { isModeId, practicePlan } from '../modes'
+import { isModeId, practicePlan, selectedTable } from '../modes'
+import { Learn } from './Learn'
 import { Practice } from './Practice'
 
 export function Play() {
@@ -13,6 +14,11 @@ export function Play() {
   const [round, setRound] = useState(0)
   const mode = params.get('mode')
   if (!isModeId(mode)) return <Navigate to="/modes" replace />
+
+  if (mode === 'learn') {
+    const table = selectedTable(params)
+    return <Learn key={table} table={table} />
+  }
 
   const plan = practicePlan(mode, params)
   if (plan) {

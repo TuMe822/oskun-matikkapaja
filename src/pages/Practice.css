@@ -107,6 +107,23 @@
   gap: 12px;
 }
 
+/* Leave room for both two-digit factors and a three-digit answer. */
+@media (max-width: 520px) {
+  .equation {
+    gap: 8px;
+    padding: 8px;
+    font-size: clamp(1.6rem, 9.5vw, 2.6rem);
+  }
+}
+
+@media (max-width: 699px) and (max-height: 740px) {
+  .page.practice,
+  .keypad { gap: 8px; }
+  .practice .osku { width: 52px; }
+  .practice .bubble { padding: 6px 8px; }
+  .key { min-height: clamp(var(--tap-min), 9dvh, 64px); }
+}
+
 @media (hover: hover) {
   .key:hover:not(:disabled) {
     background: var(--color-line);
@@ -121,4 +138,10 @@
   .practice-top h1 { font-size: 1.3rem; }
   .equation { font-size: 4rem; }
   .key { min-height: 84px; font-size: 2.2rem; }
+}
+
+@media (min-width: 700px) and (max-height: 850px) {
+  .page.practice { gap: 12px; }
+  .equation { padding: 12px; }
+  .key { min-height: clamp(var(--tap-min), 9dvh, 84px); }
 }
