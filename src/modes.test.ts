@@ -38,6 +38,14 @@ describe('practicePlan', () => {
     expect(practicePlan('mixed', params('table=7&count=10'))).toEqual({ tables: [...TABLES], count: 10 })
   })
 
+  it.each(['daily', 'tricky'] as const)('ignores all menu options in %s', (mode) => {
+    expect(practicePlan(mode, params('table=7&count=20&time=30'))).toEqual({ tables: [...TABLES], count: 10 })
+  })
+
+  it('only accepts menu values, not other numeric representations', () => {
+    expect(practicePlan('practice', params('table=1e1&count=2e1'))).toEqual({ tables: [...TABLES], count: 10 })
+  })
+
   it('leaves modes with their own view out of basic practice', () => {
     expect(practicePlan('learn', params('table=7'))).toBeNull()
     expect(practicePlan('speed', params('time=60'))).toBeNull()

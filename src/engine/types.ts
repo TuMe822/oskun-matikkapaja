@@ -18,17 +18,14 @@ export interface Attempt {
   final: boolean
   /** Time from showing the problem (or the previous try) to answering */
   timeMs: number
-  /** Epoch ms; needed later for learning tracking and spaced repetition */
+  /** Epoch ms; used for scheduling reviews */
   answeredAt: number
 }
 
 /** Returns a number in [0, 1), like Math.random */
 export type Random = () => number
 
-/**
- * Chooses the next problem. The basic picker ignores the history;
- * adaptive practice will implement the same interface and use it.
- */
+/** History contains only attempts from the ongoing session. */
 export interface Picker {
   next(history: readonly Attempt[]): Problem
 }

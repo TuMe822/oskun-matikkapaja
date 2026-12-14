@@ -59,10 +59,10 @@ export function masteryPlan(params: URLSearchParams): PracticePlan {
 /** Modes with their own view return null. */
 export function practicePlan(mode: ModeId, params: URLSearchParams): PracticePlan | null {
   if (mode === 'learn' || mode === 'speed' || mode === 'mastery') return null
-  const table = Number(params.get('table'))
-  const count = Number(params.get('count'))
+  const table = TABLES.find((n) => String(n) === params.get('table'))
+  const count = COUNTS.find((n) => String(n) === params.get('count'))
   return {
-    tables: MODES[mode].table && (TABLES as readonly number[]).includes(table) ? [table] : [...TABLES],
-    count: (COUNTS as readonly number[]).includes(count) ? count : COUNTS[0],
+    tables: MODES[mode].table && table !== undefined ? [table] : [...TABLES],
+    count: MODES[mode].option === 'count' && count !== undefined ? count : COUNTS[0],
   }
 }

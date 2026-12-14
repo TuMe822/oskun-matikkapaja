@@ -1,4 +1,5 @@
 // Public API of the learning engine: no React, no browser APIs
+export { createAdaptivePicker } from './adaptive'
 export { parseAnswer } from './answer'
 export { hintFor, type Hint } from './hints'
 export { createBagPicker, createOrderedPicker } from './picker'

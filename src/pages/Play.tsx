@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router'
+import { createAdaptivePicker, createBagPicker, type Problem } from '../engine'
+import { readHistory } from '../history'
 import { isModeId, masteryPlan, practicePlan, selectedTable, speedPlan } from '../modes'
 import { Learn } from './Learn'
 import { Practice } from './Practice'
@@ -21,9 +23,17 @@ export function Play() {
     : practicePlan(mode, params)
   if (!plan) return <Navigate to="/modes" replace />
 
+  function createPicker(pool: readonly Problem[]) {
+    if (mode === 'tricky' || mode === 'daily') {
+      return createAdaptivePicker(pool, { mode, previous: readHistory() })
+    }
+    return createBagPicker(pool)
+  }
+
   return (
     <Practice
       key={`${params}-${round}`}
+      createPicker={createPicker}
       mode={mode}
       plan={plan}
       onAgain={() => setRound((r) => r + 1)}

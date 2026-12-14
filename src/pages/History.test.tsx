@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../App'
 import { createProblem, seededRandom } from '../engine'
-import { readHistory } from '../history'
+import { readHistory, recordAttempt } from '../history'
 import { I18nProvider } from '../i18n/I18nProvider'
 import { MODE_IDS } from '../modes'
 
@@ -34,6 +34,15 @@ function currentProblem() {
 function answer(n: number) {
   for (const digit of String(n)) key(digit)
   key('Enter')
+}
+
+function saveMiss() {
+  const problem = createProblem(7, 8)
+  recordAttempt('mastery', {
+    problem, given: 0, correct: false, final: true,
+    tryNumber: 1, hintsUsed: 0, timeMs: 1200, answeredAt: start - 5000,
+  })
+  return problem
 }
 
 describe('History across games', () => {
@@ -101,6 +110,61 @@ describe('History across games', () => {
         timeMs: 0, answeredAt: start + 2100,
       },
     ])
+  })
+
+  it.each(['daily', 'tricky'] as const)('uses earlier mistakes in %s without scoring them again', (mode) => {
+    const target = saveMiss()
+    renderAt('/modes', 'en')
+    click(mode === 'daily' ? /^Today's practice/ : /^Tricky sums/)
+    click('Start')
+    expect(currentProblem()).toEqual(target)
+    for (let i = 0; i < 10; i++) {
+      expect(screen.getByText(`${i + 1} / 10`)).toBeInTheDocument()
+      if (i === 9) answer(0)
+      answer(currentProblem().answer)
+      advance(900)
+    }
+    expect(screen.getByText('10 / 10 correct · 97 points')).toBeInTheDocument()
+    const history = readHistory()
+    expect(history).toHaveLength(12)
+    expect(history.filter((a) => a.mode === mode && a.final)).toHaveLength(10)
+    click('Practise again')
+    expect(currentProblem()).toEqual(history.at(-1)?.problem)
+    expect(readHistory()).toEqual(history)
+  })
+
+  it('uses the daily shortcut and stops prioritising past misses after a confirmed clear', () => {
+    vi.mocked(Math.random).mockReturnValue(0)
+    const target = saveMiss()
+    renderAt('/')
+    const startDaily = () => fireEvent.click(screen.getByRole('link', { name: 'Päivän harjoitus' }))
+    startDaily()
+    expect(currentProblem()).toEqual(target)
+    fireEvent.click(screen.getByRole('link', { name: 'Lopeta' }))
+    click('Harjoitteluhistoria')
+    click('Tyhjennä historia')
+    click('Kyllä, tyhjennä')
+    startDaily()
+    expect(currentProblem()).not.toEqual(target)
+    expect(readHistory()).toEqual([])
+  })
+
+  it('adapts within the current round even when the browser blocks storage', () => {
+    vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('Blocked', 'SecurityError')
+    })
+    renderAt('/play?mode=tricky')
+    const first = currentProblem()
+    answer(0)
+    answer(0)
+    click('Jatka')
+    for (let i = 0; i < 4; i++) {
+      expect(currentProblem()).not.toEqual(first)
+      answer(currentProblem().answer)
+      advance(900)
+    }
+    expect(currentProblem()).toEqual(first)
+    expect(readHistory()).toEqual([])
   })
 
   it('records the final miss before Continue and never replays the round on restart', () => {

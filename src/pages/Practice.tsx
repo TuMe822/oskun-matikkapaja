@@ -5,7 +5,7 @@ import { Keypad } from '../components/Keypad'
 import { Osku } from '../components/Osku'
 import { hintText } from '../components/hintText'
 import {
-  createBagPicker, createSession, hintFor, MAX_HINTS, problemKey, problemsFor, type Picker, type Problem,
+  createSession, hintFor, MAX_HINTS, problemKey, problemsFor, type Picker, type Problem,
 } from '../engine'
 import { recordAttempt } from '../history'
 import { useI18n } from '../i18n/context'
@@ -26,12 +26,12 @@ type Feedback =
 interface Props {
   mode: ModeId
   plan: PracticePlan | SpeedPlan
-  createPicker?: (pool: readonly Problem[]) => Picker
+  createPicker: (pool: readonly Problem[]) => Picker
   onAgain: () => void
   againLabel?: string
 }
 
-export function Practice({ mode, plan, createPicker = createBagPicker, onAgain, againLabel }: Props) {
+export function Practice({ mode, plan, createPicker, onAgain, againLabel }: Props) {
   const { t } = useI18n()
   const mastery = mode === 'mastery'
   const count = 'count' in plan ? plan.count : undefined
