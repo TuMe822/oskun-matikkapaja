@@ -272,7 +272,10 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
   Oskun haasteen. Kielitestit tarkistavat paikkamerkit ja kaikki 100 laskua
   kolmella vihjetasolla suomeksi ja englanniksi.
 - [GitHub Actions](.github/workflows/ci.yml) ajaa komennot `npm ci`, `npm run lint`,
-  `npm test` ja `npm run build` main-haaran pushien ja pull requestien yhteydessä.
+  `npm test` ja `npm run build` kaikissa pusheissa ja pull requesteissa.
+  Samanaikaisista saman commitin push-ajoista tai saman pull requestin tarkistuksista
+  uusin jää käyntiin. [Pull requestin tarkistus](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)
+  testaa myös muutosten yhteensopivuutta kohdehaaran kanssa.
 
 ## Kurssiversion rajaus ja jatkokehitys
 
