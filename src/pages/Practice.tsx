@@ -49,10 +49,9 @@ export function Practice({ mode, plan, createPicker, onAgain, againLabel }: Prop
   const resultTitle = useRef<HTMLHeadingElement>(null)
 
   useLayoutEffect(() => {
-    if (!mastery && seconds === undefined) return
     document.documentElement.scrollTop = 0
     if (showResults) resultTitle.current?.focus({ preventScroll: true })
-  }, [mastery, seconds, showResults])
+  }, [showResults])
 
   const proceed = () => {
     if (!canPlay()) return
@@ -136,7 +135,7 @@ export function Practice({ mode, plan, createPicker, onAgain, againLabel }: Prop
       <main className={mastery ? 'page results results--mastery' : 'page results'}>
         <div className="hero">
           {!mastery && <Osku size="lg" />}
-          <h1 ref={resultTitle} tabIndex={mastery || seconds !== undefined ? -1 : undefined}>
+          <h1 ref={resultTitle} tabIndex={-1}>
             {heading}
           </h1>
         </div>
@@ -195,7 +194,7 @@ export function Practice({ mode, plan, createPicker, onAgain, againLabel }: Prop
       </header>
 
       <p className="equation">
-        <span aria-live={mastery ? 'polite' : undefined} aria-atomic={mastery || undefined}>
+        <span aria-live="polite" aria-atomic="true">
           {problem.a} × {problem.b} =
         </span>
         <span className={input ? 'answer-box' : 'answer-box answer-box--empty'} aria-label={t.play.answer}>

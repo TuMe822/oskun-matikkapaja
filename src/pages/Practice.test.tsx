@@ -53,8 +53,11 @@ describe('Practice', () => {
     if (mode === 'practice') click('7')
     else expect(screen.queryByRole('group', { name: fi ? 'Kertotaulu' : 'Times table' })).toBeNull()
     click(`${count} ${fi ? 'laskua' : 'sums'}`)
+    document.documentElement.scrollTop = 320
     click(fi ? 'Aloita' : 'Start')
+    expect(document.documentElement.scrollTop).toBe(0)
     expect(screen.getByRole('heading', { name })).toBeInTheDocument()
+    expect(screen.getByText(EQUATION)).toHaveAttribute('aria-live', 'polite')
     answer(0)
     expect(screen.getByText(fi ? /Kokeile uudelleen/ : /Try again/)).toBeInTheDocument()
     for (let i = 0; i < count; i++) {
@@ -83,6 +86,7 @@ describe('Practice', () => {
     }
     const score = `${count} / ${count} ${fi ? 'oikein' : 'correct'} · ${count * 10 - 3} ${fi ? 'pistettä' : 'points'}`
     expect(screen.getByText(score)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveFocus()
     click(fi ? 'Harjoittele uudestaan' : 'Practise again')
     expect(screen.getByText(`1 / ${count}`)).toBeInTheDocument()
     expect(readHistory()).toEqual(history)

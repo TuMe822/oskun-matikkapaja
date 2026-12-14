@@ -361,6 +361,27 @@ button:disabled {
   font-weight: 800;
 }
 
+.tile__name,
+.tile__desc {
+  max-width: 100%;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+/* Leave room for long Finnish names in the two- and four-column grids. */
+@media (max-width: 420px), (min-width: 700px) {
+  .tile { padding-inline: 8px; }
+  .tile[aria-pressed="true"] { padding-inline: 6px; }
+  .tile__name { font-size: 1rem; letter-spacing: -0.02em; }
+}
+
+@media (max-width: 350px) {
+  .tiles { gap: 8px; }
+  .tile { padding-inline: 6px; }
+  .tile[aria-pressed="true"] { padding-inline: 4px; }
+  .tile__name { font-size: 0.9375rem; letter-spacing: -0.025em; }
+}
+
 .tile__desc {
   color: var(--color-muted);
   font-size: 0.875rem;

@@ -8,6 +8,7 @@
   flex: 1;
   margin: 0;
   font-size: 1.1rem;
+  overflow-wrap: anywhere;
 }
 
 .progress-text {
@@ -185,14 +186,14 @@
   .key { min-height: clamp(var(--tap-min), 9dvh, 64px); }
 }
 
-/* Keep the timer and OK visible together during a long retry hint. */
+/* Keep OK visible even with a long retry hint. */
 @media (max-width: 699px) and (max-height: 640px) {
-  .page.practice--timed,
-  .practice--timed .keypad,
-  .practice--timed .coach { gap: 6px; }
-  .practice--timed .osku { width: 44px; }
-  .practice--timed .bubble { font-size: 1rem; line-height: 1.25; }
-  .practice--timed .key { min-height: var(--tap-min); }
+  .page.practice,
+  .practice .keypad,
+  .practice .coach { gap: 6px; }
+  .practice .osku { width: 44px; }
+  .practice .bubble { font-size: 1rem; line-height: 1.25; }
+  .practice .key { min-height: var(--tap-min); }
 }
 
 @media (hover: hover) {
