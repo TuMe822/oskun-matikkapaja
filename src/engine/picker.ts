@@ -15,27 +15,36 @@ export function createOrderedPicker(pool: readonly Problem[]): Picker {
   }
 }
 
-/**
- * Shuffle bag: every problem once in random order before any repeat,
- * and never the same problem twice in a row.
- */
-export function createBagPicker(pool: readonly Problem[], random: Random = Math.random): Picker {
+// The next draw is from the end. Avoid repeating the last draw across refills.
+function makeDraw<T>(pool: readonly T[], key: (item: T) => string | number, random: Random) {
   if (pool.length === 0) throw new RangeError('Problem pool is empty')
-  let bag: Problem[] = []
-  let last: Problem | undefined
+  let bag: T[] = []
+  let last: T | undefined
 
-  return {
-    next() {
-      if (bag.length === 0) {
-        bag = shuffle(pool, random)
-        // Next draw is from the end: keep it different from the previous one
-        const end = bag.length - 1
-        if (last && end > 0 && problemKey(bag[end]) === problemKey(last)) {
-          ;[bag[0], bag[end]] = [bag[end], bag[0]]
-        }
+  return () => {
+    if (bag.length === 0) {
+      bag = shuffle(pool, random)
+      const end = bag.length - 1
+      if (last !== undefined && end > 0 && key(bag[end]) === key(last)) {
+        ;[bag[0], bag[end]] = [bag[end], bag[0]]
       }
-      last = bag.pop() as Problem
-      return last
-    },
+    }
+    last = bag.pop() as T
+    return last
   }
+}
+
+/** Every problem once in random order before any repeat. */
+export function createBagPicker(pool: readonly Problem[], random: Random = Math.random): Picker {
+  return { next: makeDraw(pool, problemKey, random) }
+}
+
+/** Draw every table once per pass, with a separate bag of facts for each table. */
+export function createChallengePicker(pool: readonly Problem[], random: Random = Math.random): Picker {
+  const tables = [...new Set(pool.map((p) => p.b))].map((b) => ({
+    b,
+    draw: makeDraw(pool.filter((p) => p.b === b), problemKey, random),
+  }))
+  const nextTable = makeDraw(tables, (table) => table.b, random)
+  return { next: () => nextTable().draw() }
 }

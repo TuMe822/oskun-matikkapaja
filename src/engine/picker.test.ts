@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createBagPicker, createOrderedPicker } from './picker'
+import { createBagPicker, createChallengePicker, createOrderedPicker } from './picker'
 import { createProblem, problemKey, problemsFor } from './problems'
 import { seededRandom } from './random'
 
@@ -17,6 +17,30 @@ describe('createOrderedPicker', () => {
 
   it('rejects an empty pool', () => {
     expect(() => createOrderedPicker([])).toThrow(RangeError)
+  })
+})
+
+describe('createChallengePicker', () => {
+  it('covers each table once per pass and all factors before a repeat', () => {
+    const tables = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    const pool = problemsFor(tables)
+    for (let seed = 1; seed <= 50; seed++) {
+      const picker = createChallengePicker(pool, seededRandom(seed))
+      const draws = Array.from({ length: 100 }, () => picker.next([]))
+      expect(new Set(draws.map(problemKey)).size).toBe(100)
+      for (let i = 0; i < 100; i += 10) {
+        const pass = draws.slice(i, i + 10)
+        expect(pass.map((p) => p.b).sort((a, b) => a - b)).toEqual(tables)
+        expect(pass[0].b).not.toBe(draws[i - 1]?.b)
+      }
+    }
+  })
+
+  it('honours the supplied pool and rejects an empty one', () => {
+    const only = createProblem(4, 3)
+    const picker = createChallengePicker([only])
+    expect(picker.next([])).toEqual(only)
+    expect(() => createChallengePicker([])).toThrow(RangeError)
   })
 })
 

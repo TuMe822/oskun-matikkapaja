@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router'
-import { createAdaptivePicker, createBagPicker, type Problem } from '../engine'
+import { createAdaptivePicker, createBagPicker, createChallengePicker, type Problem } from '../engine'
 import { readHistory } from '../history'
 import { isModeId, masteryPlan, practicePlan, selectedTable, speedPlan } from '../modes'
 import { Learn } from './Learn'
@@ -24,6 +24,7 @@ export function Play() {
   if (!plan) return <Navigate to="/modes" replace />
 
   function createPicker(pool: readonly Problem[]) {
+    if (mode === 'challenge') return createChallengePicker(pool)
     if (mode === 'tricky' || mode === 'daily') {
       return createAdaptivePicker(pool, { mode, previous: readHistory() })
     }

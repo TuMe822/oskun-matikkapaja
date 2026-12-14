@@ -28,7 +28,7 @@ export const en: Messages = {
     learn: { name: 'Learn', desc: 'Osku shows how' },
     practice: { name: 'Practise', desc: 'One table' },
     mixed: { name: 'Mixed practice', desc: 'Tables mixed up' },
-    challenge: { name: "Osku's challenge", desc: '10 or 20 sums' },
+    challenge: { name: "Osku's challenge", desc: 'Try every table' },
     speed: { name: 'Speed challenge', desc: 'How many can you do?' },
     tricky: { name: 'Tricky sums', desc: 'Your hardest ones' },
     daily: { name: "Today's practice", desc: 'Review and new' },

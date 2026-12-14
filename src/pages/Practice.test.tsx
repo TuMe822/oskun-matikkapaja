@@ -2,12 +2,14 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../App'
+import { problemKey, seededRandom } from '../engine'
+import { readHistory } from '../history'
 import { I18nProvider } from '../i18n/I18nProvider'
 
-function renderAt(path: string) {
+function renderAt(path: string, lang: 'fi' | 'en' = 'fi') {
   render(
     <MemoryRouter initialEntries={[path]}>
-      <I18nProvider initialLang="fi">
+      <I18nProvider initialLang={lang}>
         <App />
       </I18nProvider>
     </MemoryRouter>,
@@ -31,7 +33,60 @@ const waitForNext = () => act(() => vi.advanceTimersByTime(1000))
 
 describe('Practice', () => {
   beforeEach(() => vi.useFakeTimers())
-  afterEach(() => vi.useRealTimers())
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+  })
+
+  it.each([
+    ['challenge', 'fi', 'Oskun haaste', 20],
+    ['challenge', 'en', "Osku's challenge", 10],
+    ['mixed', 'fi', 'Sekaharjoittelu', 10],
+    ['mixed', 'en', 'Mixed practice', 20],
+    ['practice', 'en', 'Practise', 20],
+  ] as const)('plays %s in %s from the menu through a restart', (mode, lang, name, count) => {
+    vi.spyOn(Math, 'random').mockImplementation(seededRandom(42))
+    const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }))
+    const fi = lang === 'fi'
+    renderAt('/modes', lang)
+    click(new RegExp('^' + name))
+    if (mode === 'practice') click('7')
+    else expect(screen.queryByRole('group', { name: fi ? 'Kertotaulu' : 'Times table' })).toBeNull()
+    click(`${count} ${fi ? 'laskua' : 'sums'}`)
+    click(fi ? 'Aloita' : 'Start')
+    expect(screen.getByRole('heading', { name })).toBeInTheDocument()
+    answer(0)
+    expect(screen.getByText(fi ? /Kokeile uudelleen/ : /Try again/)).toBeInTheDocument()
+    for (let i = 0; i < count; i++) {
+      expect(screen.getByText(`${i + 1} / ${count}`)).toBeInTheDocument()
+      for (const key of String(currentAnswer())) fireEvent.keyDown(window, { key })
+      fireEvent.keyDown(window, { key: 'Enter' })
+      waitForNext()
+    }
+    const history = readHistory()
+    expect(history).toHaveLength(count + 1)
+    expect(history.every((a) => a.mode === mode)).toBe(true)
+    const facts = history.filter((a) => a.final).map((a) => a.problem)
+    const tables = facts.map((p) => p.b)
+    if (mode === 'practice') {
+      expect(new Set(tables)).toEqual(new Set([7]))
+      expect(new Set(facts.slice(0, 10).map(problemKey)).size).toBe(10)
+      expect(new Set(facts.slice(10).map(problemKey)).size).toBe(10)
+      expect(facts[9]).not.toEqual(facts[10])
+    } else {
+      expect(new Set(facts.map(problemKey)).size).toBe(count)
+      expect(new Set(tables).size).toBeGreaterThan(1)
+      if (mode === 'challenge') {
+        expect(new Set(tables.slice(0, 10)).size).toBe(10)
+        if (count === 20) expect(new Set(tables.slice(10)).size).toBe(10)
+      }
+    }
+    const score = `${count} / ${count} ${fi ? 'oikein' : 'correct'} · ${count * 10 - 3} ${fi ? 'pistettä' : 'points'}`
+    expect(screen.getByText(score)).toBeInTheDocument()
+    click(fi ? 'Harjoittele uudestaan' : 'Practise again')
+    expect(screen.getByText(`1 / ${count}`)).toBeInTheDocument()
+    expect(readHistory()).toEqual(history)
+  })
 
   it('praises a correct answer and moves on', () => {
     renderAt('/play?mode=practice&table=7&count=10')

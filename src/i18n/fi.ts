@@ -26,7 +26,7 @@ export const fi = {
     learn: { name: 'Opi', desc: 'Osku näyttää' },
     practice: { name: 'Harjoittele', desc: 'Yksi kertotaulu' },
     mixed: { name: 'Sekaharjoittelu', desc: 'Taulut sekaisin' },
-    challenge: { name: 'Oskun haaste', desc: '10 tai 20 laskua' },
+    challenge: { name: 'Oskun haaste', desc: 'Jokaisesta taulusta' },
     speed: { name: 'Pikahaaste', desc: 'Montako ehdit?' },
     tricky: { name: 'Vaikeat laskut', desc: 'Sinun vaikeimmat' },
     daily: { name: 'Päivän harjoitus', desc: 'Kertausta ja uutta' },
