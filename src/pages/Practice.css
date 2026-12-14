@@ -4,6 +4,18 @@
   gap: 12px;
 }
 
+.page.practice {
+  gap: 8px;
+}
+
+.practice .push-bottom {
+  margin-top: 0;
+}
+
+.practice .keypad {
+  gap: 8px;
+}
+
 .practice-top h1 {
   flex: 1;
   margin: 0;

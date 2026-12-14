@@ -317,3 +317,9 @@ Sama automaattinen tarkistin ajettuna ennen korjausta löysi 98 kosketustoiminno
 Mitatun 26 profiilin ja tulosten automaattinen tiedosto syntyy vain tilapäisenä QA-ajona eikä kuulu sovelluksen riippuvuuksiin. WebKit/Safari- ja fyysisen laitteen uusintatestausta ei tehty. VoiceOveria kokeiltiin, mutta kattava VoiceOver-testaus siirretään jatkokehitykseen. Historiatallennuksen säilymistä ja mukautuvaa oppimista ei varmistettu lyhyessä manuaalisessa testissä. Niiden automaattiset tulokset ovat [aiemmassa hyväksyntäraportissa](FINAL_ACCEPTANCE.md). iPad Prota ei kokeiltu fyysisellä laitteella.
 
 **Fyysisten laitteiden uusintatestaus on Tuomaksella.** Merkitse QA-001 valmiiksi vasta, kun iPhonen ja iPad Minin vaakatila sekä pystyasennon vertailu on tarkistettu nykyisestä kehitysversiosta. iPad Pro ja laajennettu VoiceOver-testaus ovat erillisiä jatkokehitystehtäviä.
+
+## QA-001 hyväksyntä ja QA-002 välistys
+
+Tuomas hyväksyi QA-001:n vaakatilan fyysisessä laitetestauksessa arvosanalla 5/5. QA-002:ssa `.page.practice`-näkymän automaattinen `margin-top:auto` jätti tyhjää ennen näppäimistöä. Se poistettiin. Harjoituksen elementtiväli ja numeronäppäimistön väli ovat 8 px. Kosketuspainikkeiden koot ja QA-001:n vaakatila säilyvät.
+
+Chromium 156 tarkisti QA-002:n jälkeen 26 näyttöprofiilia kahdella kielellä, 3 224 näkymää ja 39 988 painiketta. Nolla löydettyä virhettä. Lint, Vitest 190/190 (17 tiedostoa), TypeScript ja build läpäisivät. Safari uusintatestaus kuuluu fyysiseen laitetestaukseen.
