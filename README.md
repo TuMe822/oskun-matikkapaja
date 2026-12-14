@@ -11,8 +11,9 @@ englanniksi ilman kirjautumista.
 [Figma-prototyyppi](https://www.figma.com/proto/1mNLzMm8b4ABe2STs6FAGT/Oskun-Matikkapaja-1.0-%E2%80%93-prototyyppi?scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&node-id=4-2&starting-point-node-id=4%3A2&show-proto-sidebar=1) ·
 [Vanha versio 0.3.3](https://3lm.fi/matikkapaja-old/)
 
-Tämä ohje koskee kehityshaaraa `feature/pelitilat`. Yllä oleva sovelluslinkki avaa
-julkaistun version. Kehityshaaraa voi kokeilla [paikallisesti](#kehitys).
+Sovelluslinkki avaa julkaistun version. Tämän Git-version voi kokeilla
+[paikallisesti](#kehitys). [Version 1.0.0 hyväksyntäohje](FINAL_ACCEPTANCE.md)
+sisältää testitulokset, laitetestit ja julkaisuvaiheet.
 
 ![Etusivulla voi vaihtaa kieltä, aloittaa harjoituksen tai avata harjoitteluhistorian.](docs/etusivu.png)
 
@@ -237,7 +238,8 @@ Harjoitusnäkymä tallentaa `session.submit`-kutsun palauttaman yrityksen ja pel
 heti lähetyksen yhteydessä. Selaimen `localStorage`-avain `om1-history-v1` sisältää
 yritykset kirjausjärjestyksessä. Seuraava yritys korvaa vanhimman, kun raja täyttyy.
 Laskut 7 × 8 ja 8 × 7 säilyvät erillisinä. Pisteet näytetään kierroksen lopuksi.
-Erillistä kierrosten tulosarkistoa ei ole.
+Historiaan ei tallennu kierrostunnistetta, valittua aikarajaa eikä loppupisteitä.
+Aiemman kierroksen tulossivua ei voi avata uudelleen.
 
 Lukeminen ohittaa virheelliset tietueet. Jos koko sisältö on rikki tai ylittää 256 000
 merkkiä, historia alkaa seuraavasta onnistuneesta kirjauksesta. Jos selain estää lukemisen,
@@ -261,6 +263,8 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
   palautteen ajoitus, kerrattavat laskut, pisteytys ja uusi koe. Testeissä käytetään molempia kieliä.
 - Historian testit kattavat kaikki kahdeksan tilaa, uusinnat, keskeytykset, aikarajan,
   tallennusrajan, vioittuneen sisällön, tallennusvirheet ja tyhjennyksen vahvistuksineen.
+  [Kokonaisten kierrosten testit](src/pages/History.test.tsx) vertaavat kunkin tilan
+  tulosruutua erikseen tallennetuista vastauksista laskettuun tulokseen.
 - Mukautuksen testit vertaavat valintoja 50 satunnaissiemenellä, tarkistavat
   kertauksen, vihjeet, oman tahdin ja yksittäisen virheen vaikutuksen sekä seuraavat
   historiasta luettua laskua uuden kierroksen aloitukseen asti.
@@ -272,9 +276,10 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
 
 ## Kurssiversion rajaus ja jatkokehitys
 
-Kehityshaarassa on kahdeksan pelitilaa ja paikallinen harjoitteluhistoria. Eri lasten
+Kurssiversiossa on kahdeksan pelitilaa ja paikallinen harjoitteluhistoria. Eri lasten
 tuloksia voi pitää erillään käyttämällä eri selainprofiileja. Asetusten sopivuus
-käytännössä on vielä arvioitava iPadilla, iPhonella ja lasten kanssa.
+käytännössä arvioidaan iPadilla, iPhonella ja lasten kanssa.
+Käytä kokeilussa [tyhjää havaintolomaketta](docs/havaintolomake.md).
 
 Version 2.0 suunnitelmiin kuuluvat seuraavat kokonaisuudet.
 
@@ -287,7 +292,8 @@ Myöhemmin voidaan selvittää myös kaupallisen version mahdollisuuksia.
 
 ## Julkaisu
 
-Sovellus julkaistaan osoitteeseen https://3lm.fi/matikkapaja/ komennolla:
+Noudata [julkaisuohjetta](FINAL_ACCEPTANCE.md#julkaisu-hyväksynnän-jälkeen)
+vasta Tuomaksen hyväksynnän jälkeen. Julkaisun kohde on https://3lm.fi/matikkapaja/.
 
     bash scripts/deploy.sh             # julkaise nykyinen commit
     bash scripts/deploy.sh --rollback  # palaa edelliseen julkaisuun
