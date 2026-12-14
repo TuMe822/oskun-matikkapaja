@@ -3,7 +3,7 @@ import { StrictMode } from 'react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../App'
-import { createProblem, seededRandom } from '../engine'
+import { createProblem, seededRandom, summarize } from '../engine'
 import { readHistory, recordAttempt } from '../history'
 import { I18nProvider } from '../i18n/I18nProvider'
 import { MODE_IDS } from '../modes'
@@ -77,6 +77,32 @@ describe('History across games', () => {
       mode, problem, given: problem.answer, correct: true, final: true,
       hintsUsed: 0, tryNumber: 1, timeMs: 1250, answeredAt: start + 1250,
     }])
+  })
+
+  it.each(MODE_IDS)('preserves the answers behind a complete %s result after remounting', (mode) => {
+    const round = renderAt(`/play?mode=${mode}&table=7&count=10&time=30`)
+    if (mode === 'learn') click(/^Kokeile itse/)
+    const mastery = mode === 'mastery'
+    const problems = []
+    for (let i = 0; i < 10; i++) {
+      const problem = currentProblem()
+      problems.push(problem)
+      advance(500)
+      if (i === 0) answer(0)
+      if (i > 0 || !mastery) answer(problem.answer)
+      advance(900)
+    }
+    if (mode === 'speed') advance(30_000)
+    const correct = mastery ? 9 : 10
+    const points = mastery ? 90 : 97
+    expect(screen.getByText(`${correct} / 10 oikein · ${points} pistettä`)).toBeInTheDocument()
+    round.unmount()
+    renderAt('/')
+    const saved = readHistory()
+    expect(saved).toHaveLength(mastery ? 10 : 11)
+    expect(saved.every((entry) => entry.mode === mode)).toBe(true)
+    expect(saved.filter((entry) => entry.final).map((entry) => entry.problem)).toEqual(problems)
+    expect(summarize(saved)).toMatchObject({ correct, total: 10, points })
   })
 
   it('keeps both tries, hint levels and timings across a remount without replaying them', () => {
