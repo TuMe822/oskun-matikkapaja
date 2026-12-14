@@ -80,3 +80,17 @@
   .learn .pills { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .learn-methods { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 860px) {
+  .learn .pills { grid-template-columns: repeat(auto-fit, minmax(var(--tap-min), 1fr)); }
+  .learn-methods { grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
+  .learn .options { gap: 4px; }
+  .learn-example {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+  .learn-detail {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}

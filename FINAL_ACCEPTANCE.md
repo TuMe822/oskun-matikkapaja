@@ -303,3 +303,17 @@ Vertaa palautettua tunnistetta ja kansiota ennen julkaisua kirjattuihin tietoihi
 Kokeile etusivua ja harjoitusta palautetun version ominaisuuksilla. Kirjaa vika ja
 palautus #36:een. Palautus vaihtaa vain palvelimen linkin. Git-historia, tagi ja
 selainhistoria säilyvät. Korjaus tehdään uutena testattuna muutoksena.
+
+## QA-001 – matalan vaakanäkymän korjaus
+
+Manuaalinen ilmoitus: iPhone ja iPad Mini toimivat pystyssä. Molemmissa vaakanäkymässä osa harjoituksen painikkeista jäi näkymän alle. iPad Prota ei testattu.
+
+**Automaattisen tarkistuksen rajaus.** Paikallinen Chromium 156, matkapuhelin- ja kosketussimulaatio, 26 näkymäprofiilia kahdella kielellä. Profiilit kattoivat iPhone SE:n kokoisen 320 × 568 pystynäkymän, 812 × 284 vaakanäkymän turva-alueella, tavalliset iPhone-koot, iPad Minin 744 × 1133 ja 1133 × 744 sekä iPad Pron 1024 × 1366 ja 1366 × 1024. Lisäksi tarkistin 740 × 290 matalan näkymän, selaimen työkalupalkkia vastaavia pienempiä korkeuksia ja safe area -sisennyksiä. Kullakin profiililla käytiin etusivu, historian vahvistus, tilavalikko, Opi-esimerkit, kaikki kahdeksan harjoitustilaa, vihje/palaute sekä tulokset. Kosketuspainikkeiden vähimmäiskoko tarkistettiin 48 px puhelimella ja 56 px tabletilla. Testi etsi vaaka-ylitykset, peittyneet tai mahdottomasti saavutettavat painikkeet, puuttuvat nimitekstit ja laskun rivittymisen.
+
+**Tulos.** Korjauksen jälkeen Chromium tarkisti 26 × 2 profiilia, 32 näkymää profiilissa, kaikkiaan 3 224 näkymää ja 39 988 painiketta. Nolla löydettyä virhettä. Näkymästä riippuen osa matalista näytöistä edellyttää pystysuuntaista vieritystä. Numeronäppäimistön OK ja pelin poistumispainike säilyivät näkyvinä. Toiminnot, kuten Seuraava vihje ja oppimisvaihtoehdot, olivat saavutettavissa vierittämällä. 812 × 284 -profiilin alin renderöity sisältö ylitti näkymän 40 px ja 740 × 290 -profiilin 33 px retry-tilassa. Tämä on hyväksyttyä, kun sisältö pysyy vieritettävänä.
+
+Sama automaattinen tarkistin ajettuna ennen korjausta löysi 98 kosketustoiminnon näkyvyys- tai saavutettavuusvirhettä ja pitkän vihjeen jälkeisiä poikkauksia OK-painikkeeseen. Pystyasennon 10 profiilia molemmilla kielillä jäivät muuttumattomiksi testin löydösten osalta.
+
+Mitatun 26 profiilin ja tulosten automaattinen tiedosto syntyy vain tilapäisenä QA-ajona eikä kuulu sovelluksen riippuvuuksiin. WebKit/Safari- ja fyysisen laitteen uusintatestausta ei tehty. VoiceOveria kokeiltiin, mutta kattava VoiceOver-testaus siirretään jatkokehitykseen. Historiatallennuksen säilymistä ja mukautuvaa oppimista ei varmistettu lyhyessä manuaalisessa testissä. Niiden automaattiset tulokset ovat [aiemmassa hyväksyntäraportissa](FINAL_ACCEPTANCE.md). iPad Prota ei kokeiltu fyysisellä laitteella.
+
+**Fyysisten laitteiden uusintatestaus on Tuomaksella.** Merkitse QA-001 valmiiksi vasta, kun iPhonen ja iPad Minin vaakatila sekä pystyasennon vertailu on tarkistettu nykyisestä kehitysversiosta. iPad Pro ja laajennettu VoiceOver-testaus ovat erillisiä jatkokehitystehtäviä.

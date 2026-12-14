@@ -15,7 +15,7 @@ export function Home() {
   }, [])
 
   return (
-    <main className="page">
+    <main className="page home">
       <header className="home-header">
         <h1>{t.appName}</h1>
         <div className="language" role="group" aria-label={t.language.label}>

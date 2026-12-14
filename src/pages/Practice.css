@@ -217,3 +217,64 @@
   .equation { padding: 12px; }
   .key { min-height: clamp(var(--tap-min), 9dvh, 84px); }
 }
+
+/* Keep the keypad beside the entire question, including a multi-line retry hint. */
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 860px) {
+  .page.practice {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(4px, 1.8dvh, 16px) var(--space);
+    align-content: center;
+    align-items: center;
+    max-width: 1040px;
+  }
+
+  .practice .push-bottom {
+    grid-column: 2;
+    grid-row: 1 / 5;
+    margin: 0;
+  }
+
+  .practice .keypad { gap: clamp(6px, 2dvh, 12px); }
+  .practice .key { min-height: clamp(var(--tap-min), 19dvh, 92px); }
+  .practice-top { gap: 8px; }
+  .practice-top h1 { font-size: clamp(1rem, 3dvh, 1.3rem); }
+
+  .equation {
+    padding: 0.2em;
+    gap: 8px;
+    font-size: clamp(1.625rem, min(4.5vw, 10dvh), 3.25rem);
+    line-height: 1.2;
+  }
+
+  .practice .coach { gap: var(--space); }
+  .practice .osku { width: clamp(44px, 12dvh, 72px); }
+
+  /* The last OK tap lands on the right, away from the restart and home buttons. */
+  .results .action-bar {
+    width: 56%;
+    align-self: flex-start;
+    gap: 8px;
+  }
+
+  .results--mastery .action-bar { width: 84%; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .practice .bubble {
+    font-size: 1rem;
+    line-height: 1.2;
+    padding: 4px 8px;
+  }
+
+  .results h1 { margin: 0; font-size: 1.5rem; }
+  .results .bubble { padding-block: 4px; }
+}
+
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 500px) {
+  .page.practice {
+    align-content: start;
+    min-height: max-content;
+    padding-bottom: var(--safe-bottom);
+  }
+}

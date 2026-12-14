@@ -36,3 +36,10 @@ Uusintatesti, versio ja tulos _____________________________________________
 
 Siirrä tehtävään [#32](https://github.com/TuMe822/oskun-matikkapaja/issues/32)
 vain tunnisteeton yhteenveto käytettävyydestä, tärkeimmistä korjauksista ja niiden tarkistuksesta.
+
+
+## QA-001:n manuaalinen uusintatestaus
+
+Kehityspalvelimen korjauksen valmistuttua testaa iPhonen ja iPad Minin pysty- ja vaakasuunta. Käy etusivulla, valinnassa ja harjoituskierroksella kaikki vihjetasot läpi. Matalassa vaakasuunnassa vieritä Seuraava vihje tarvittaessa näkyviin. Varmista, että OK toimii, Oskun palaute ei peitä numeroita ja tulosten painikkeet ovat käytettävissä. Käytä testiprofiilia. Kirjaa tähän lomakkeeseen todellinen selain, laite, commit ja havainto.
+
+VoiceOveria kokeiltiin. Kattava VoiceOver-testaus siirtyy jatkokehitykseen. Lyhyessä manuaalisessa kokeessa suoritushistorian säilymistä ja mukautuvaa harjoittelua ei voitu varmistaa. Niiden automaattiset tulokset löytyvät [hyväksyntäraportista](../FINAL_ACCEPTANCE.md). Fyysisten laitteiden uusintatestaus tehdään QA-001-korjauksen jälkeen, eikä sitä ole vielä merkitty suoritetuksi. iPad Prota ei ole kokeiltu.
