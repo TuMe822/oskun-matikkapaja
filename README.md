@@ -11,14 +11,17 @@ englanniksi ilman kirjautumista.
 [Figma-prototyyppi](https://www.figma.com/proto/1mNLzMm8b4ABe2STs6FAGT/Oskun-Matikkapaja-1.0-%E2%80%93-prototyyppi?scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&node-id=4-2&starting-point-node-id=4%3A2&show-proto-sidebar=1) ·
 [Vanha versio 0.3.3](https://3lm.fi/matikkapaja-old/)
 
-![Etusivulla voi vaihtaa kieltä, aloittaa päivän harjoituksen tai valita oman harjoituksen.](docs/etusivu.png)
+Tämä ohje koskee kehityshaaraa `feature/pelitilat`. Yllä oleva sovelluslinkki avaa
+julkaistun version. Kehityshaaraa voi kokeilla [paikallisesti](#kehitys).
+
+![Etusivulla voi vaihtaa kieltä, aloittaa harjoituksen tai avata harjoitteluhistorian.](docs/etusivu.png)
 
 Osku-hahmo © Tuomas Alanko
 
 ## Käyttöohje
 
 1. Valitse etusivulta **FI** tai **EN**. Voit aloittaa heti painamalla **Päivän harjoitus**.
-   Saat kymmenen laskua eri kertotauluista.
+   Saat kymmenen laskua. Osku valitsee mukaan kertausta ja uutta.
 2. Jos haluat harjoitella tiettyä kertotaulua, paina **Valitse harjoitus** ja valitse
    **Harjoittele**. Valitse esimerkiksi 7:n kertotaulu ja 10 laskua. Paina **Aloita**.
    **Sekaharjoittelu** arpoo laskut kaikista tauluista.
@@ -36,12 +39,33 @@ Osku-hahmo © Tuomas Alanko
 | Pisteet | 10 | 7 | 5 | 3 |
 
 Kahden virheen jälkeen laskusta saa nolla pistettä. Jokainen lasku lasketaan tulokseen kerran.
+**Mestarikokeessa** vastaat kerran ilman vihjeitä ja saat palautteen kokeen lopuksi.
+**Lopeta** vie kesken harjoituksen etusivulle. Jo lähetetyt vastaukset jäävät historiaan,
+jos selain sallii tallennuksen.
 
 **Kielivalinta** tallentuu selaimen paikalliseen tallennustilaan avaimella `om1-lang`, jos
 selain sallii sen. Ilman tallennettua valintaa englanninkielinen selain avaa sovelluksen
 englanniksi ja muut selaimet suomeksi.
 
-### Harjoitteluhistoria tässä kokeiluhaarassa
+### Minkä harjoituksen valitsen?
+
+| Pelitila | Mitä pääset tekemään? |
+|---|---|
+| Opi | Tutki yhtä taulua kuudella tavalla. Kokeile sitten sen laskuja järjestyksessä. |
+| Harjoittele | Valitse yksi taulu ja 10 tai 20 laskua. Jokainen lasku tulee kerran ennen uutta sekoitusta. |
+| Sekaharjoittelu | Saat 10 tai 20 eri laskua kaikkien sadan laskun joukosta. Samasta taulusta voi tulla useita. |
+| Oskun haaste | Kokeile kaikkia tauluja. Kymmenessä laskussa on yksi jokaisesta taulusta, kahdessakymmenessä kaksi eri laskua jokaisesta. |
+| Pikahaaste | Laske niin monta kuin ehdit 30, 60 tai 120 sekunnissa. |
+| Vaikeat laskut | Harjoittele kymmenen laskua. Osku suosii niitä, joissa olet tarvinnut apua tai tehnyt virheitä. |
+| Päivän harjoitus | Saat kymmenen laskun yhdistelmän tuttuja, haastavia ja uusia laskuja. Voit pelata monta kertaa päivässä. |
+| Mestarikoe | Kokeile, miten yksi taulu sujuu ilman apua. Tarkista kerrattavat laskut lopuksi. |
+
+Jos esimerkiksi 7 × 8 meni Mestarikokeessa väärin, Osku voi kysyä sitä uudelleen
+Vaikeissa laskuissa tai Päivän harjoituksessa. Laskua 8 × 7 harjoitellaan erikseen.
+Ilman aiempia vastauksia Osku aloittaa arvonnalla. Jos tarvitset apua, sama lasku voi
+tulla myöhemmin samalla kierroksella vastaan vielä kerran.
+
+### Harjoitteluhistoria
 
 Selain säilyttää enintään 1 000 viimeisintä vastausyritystä kaikista pelitiloista yhteensä.
 Myös ensimmäinen väärä vastaus säilyy, vaikka lopettaisit ennen uusintaa. Tyhjä vastaus,
@@ -58,7 +82,7 @@ Voit poistaa historian etusivulta valitsemalla **Harjoitteluhistoria** → **Tyh
 **Peruuta** säilyttää vastaukset. **Kyllä, tyhjennä** poistaa kaikkien tämän selainprofiilin
 käyttäjien harjoitteluhistorian. Poistoa ei voi perua. Kielivalinta säilyy.
 
-### Opi tässä kokeiluhaarassa
+### Opi
 
 Valitse **Opi**, kertotaulu ja **Aloita**. Osku näyttää ensin esimerkiksi seiskan taulusta
 laskun 3 × 7 = 21. Voit vaihtaa ensimmäistä lukua välillä 1–10 ja tutkia samaa laskua
@@ -78,7 +102,7 @@ laskua järjestyksessä, esimerkiksi 1 × 7, 2 × 7 ja niin edelleen. Edellinen 
 seuraavan laskun ratkaisemisessa. Vihjeet, palaute ja pisteet toimivat kuten Harjoittele-tilassa.
 Tuloksista pääset takaisin samaan esimerkkiin tai etusivulle.
 
-### Pikahaaste tässä kokeiluhaarassa
+### Pikahaaste
 
 Valitse **Pikahaaste** ja ajaksi 30, 60 tai 120 sekuntia. Oletus on 60 sekuntia.
 Kun painat **Aloita**, näet ensimmäisen laskun ja jäljellä olevan ajan. Laskuja tulee
@@ -92,7 +116,7 @@ näkyvissä. Myös kahteen virheeseen päättynyt lasku on valmis. Keskeneräine
 jää tuloksen ulkopuolelle. **Uusi pikahaaste** aloittaa samanpituisen kierroksen
 nollasta.
 
-### Mestarikoe tässä kokeiluhaarassa
+### Mestarikoe
 
 Valitse **Mestarikoe**, kertotaulu ja **Aloita**. Saat taulun kaikki kymmenen laskua
 kerran sekoitetussa järjestyksessä. Voit miettiä rauhassa ilman aikarajaa ja korjata
@@ -136,7 +160,8 @@ flowchart TD
     Practice -->|Hyväksytty vastausyritys| History[Paikallinen harjoitteluhistoria]
     Home -->|Vahvistettu tyhjennys| History
     Practice -->|Pikahaasteen aika loppuu| Session
-    Session -->|Pyyntö| Picker[Laskujen valinta]
+    Session -->|Kierroksen yritykset| Picker[Laskujen valinta]
+    History -->|Aiemmat yritykset kahdessa mukautuvassa tilassa| Picker
     Picker -->|Seuraava lasku| Session
     Session -->|Yritykset| Score[Pisteytys]
     Score -->|Yhteenveto| Results[Tulossivu]
@@ -159,9 +184,10 @@ Moottorin [julkinen rajapinta](src/engine/index.ts) on puhdasta TypeScriptiä. S
 riippuvuutta Reactista tai selaimen rajapinnoista.
 
 - **Laskujen valinta.** `Picker.next(history)` palauttaa seuraavan laskun. `createBagPicker`
-  sekoittaa laskut ja käy kaikki läpi ennen uutta sekoitusta. Myös kierrosten rajalla
-  vältetään saman laskun toistamista peräkkäin. Opi-tilan `createOrderedPicker` säilyttää
-  taulun järjestyksen. Laskut 7 × 8 ja 8 × 7 kuuluvat eri tauluihin.
+  sekoittaa laskut ja käy kaikki läpi ennen uutta sekoitusta. Istunnon sisällä sama
+  lasku ei tule kahdesti peräkkäin edes sekoitusten rajalla. Opi-tilan `createOrderedPicker`
+  säilyttää taulun järjestyksen. Oskun haasteen `createChallengePicker` arpoo taulujen
+  järjestyksen ja pitää jokaisen taulun laskut omassa arvontajoukossaan.
 - **Harjoitusistunto.** `createSession` luo tavallisen olion, jonka käyttöliittymä säilyttää
   harjoituksen ajan. Tapahtumankäsittelijät vievät harjoitusta eteenpäin. Reactin uusi
   renderöinti ei kuluta laskua tai yritystä. Pikahaasteessa laskumäärää ei rajata.
@@ -172,12 +198,46 @@ riippuvuutta Reactista tai selaimen rajapinnoista.
   `final` merkitsee laskun viimeisen yrityksen. Näin uusintayritys ei kasvata laskumäärää.
   Uuden laskun vastausaika alkaa edellisen palautteen päätyttyä.
 
+### Mukautuva harjoittelu
+
+[Valitsin](src/engine/adaptive.ts) yhdistää kierroksen alussa luetun historian ja
+meneillään olevan istunnon yritykset. Yksi vastaus tulee mukaan vain kerran. Jos
+tallennus on estetty, valitsin voi yhä hyödyntää tämän kierroksen vastauksia.
+Kaikki tilat kerryttävät historiaa. Aiemmat vastaukset ohjaavat valintaa kahdessa tilassa.
+
+| Tila | Haastavia laskuja | Kertausta | Uusia laskuja |
+|---|---:|---:|---:|
+| Päivän harjoitus | 4 | 3 | 3 |
+| Vaikeat laskut | 8 | 1 | 1 |
+
+Luvut ovat tavoitteita. Kun sopivia laskuja ei ole, valitsin täydentää kierrosta
+uusilla tai kerrattavilla laskuilla. Aiemmin apua vaatinut lasku voi palata samalla
+kierroksella kerran, kun välissä on ollut vähintään kolme muuta laskua.
+
+- **Oikeellisuus ja vihjeet.** Laskun viidestä viimeisestä suorituksesta tuorein saa
+  suurimman painon. Ensimmäinen yritys ja uusinta muodostavat yhden suorituksen.
+  Kesken jäänyt ensimmäinen virhe otetaan huomioon. Lopullinen virhe painaa eniten.
+- **Sujuvuus.** Kolme perättäistä oikeaa vastausta ilman vihjettä tai uusintaa
+  merkitsee laskun sujuvaksi. Yksi lipsahdus säilyttää arvion. Se muuttuu, jos
+  apua tai korjausta tarvitaan kahdesti kolmen viimeisen suorituksen aikana.
+- **Vastausaika.** Vertailukohta on vähintään viiden oman itsenäisen onnistumisen
+  mediaani. Nolla-ajat ja yli minuutin tauot ohitetaan. Jos kahdessa kolmesta viimeisestä laskukerrasta
+  itsenäinen vastaus kestää yli puolitoista kertaa oman mediaanin verran, Osku
+  valitsee laskun hieman useammin. Aika ei laske pisteitä eikä muuta sujuvuusarviota.
+- **Kertaus.** Tavoiteväli on sujuville laskuille seitsemän vuorokautta ja muille
+  yksi vuorokausi. Eniten tavoitevälin ylittänyt lasku on kertausta valittaessa
+  ensimmäinen. Tasatilanteet arvotaan.
+
+Valintasäännöt ovat tämän haaran kokeiluasetuksia. Ne perustuvat saman selainprofiilin
+vastauksiin. Pysyviä osaamistasoja tai kaikille yhteistä laskujen vaikeusjärjestystä ei ole.
+
 ### Paikallinen tallennus
 
 Harjoitusnäkymä tallentaa `session.submit`-kutsun palauttaman yrityksen ja pelitilan
 heti lähetyksen yhteydessä. Selaimen `localStorage`-avain `om1-history-v1` sisältää
 yritykset kirjausjärjestyksessä. Seuraava yritys korvaa vanhimman, kun raja täyttyy.
-Laskut 7 × 8 ja 8 × 7 säilyvät erillisinä. Historia ei vielä ohjaa laskujen valintaa.
+Laskut 7 × 8 ja 8 × 7 säilyvät erillisinä. Pisteet näytetään kierroksen lopuksi.
+Erillistä kierrosten tulosarkistoa ei ole.
 
 Lukeminen ohittaa virheelliset tietueet. Jos koko sisältö on rikki tai ylittää 256 000
 merkkiä, historia alkaa seuraavasta onnistuneesta kirjauksesta. Jos selain estää lukemisen,
@@ -201,20 +261,24 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
   palautteen ajoitus, kerrattavat laskut, pisteytys ja uusi koe. Testeissä käytetään molempia kieliä.
 - Historian testit kattavat kaikki kahdeksan tilaa, uusinnat, keskeytykset, aikarajan,
   tallennusrajan, vioittuneen sisällön, tallennusvirheet ja tyhjennyksen vahvistuksineen.
+- Mukautuksen testit vertaavat valintoja 50 satunnaissiemenellä, tarkistavat
+  kertauksen, vihjeet, oman tahdin ja yksittäisen virheen vaikutuksen sekä seuraavat
+  historiasta luettua laskua uuden kierroksen aloitukseen asti.
+- Valikosta tuloksiin etenevät testit erottavat yhden taulun, Sekaharjoittelun ja
+  Oskun haasteen. Kielitestit tarkistavat paikkamerkit ja kaikki 100 laskua
+  kolmella vihjetasolla suomeksi ja englanniksi.
 - [GitHub Actions](.github/workflows/ci.yml) ajaa komennot `npm ci`, `npm run lint`,
   `npm test` ja `npm run build` main-haaran pushien ja pull requestien yhteydessä.
 
 ## Kurssiversion rajaus ja jatkokehitys
 
-Kurssiversion ydin on yksittäinen harjoituskierros. Oskun haaste ja Vaikeat laskut käyttävät
-samaa arvontaa kuin sekaharjoittelu. Päivän harjoitus on kymmenen satunnaisen laskun kierros.
-Tässä kokeiluhaarassa myös Opi, Pikahaaste, Mestarikoe ja paikallinen harjoitteluhistoria
-ovat käytettävissä. Mukautuva laskujen valinta on vielä kesken.
+Kehityshaarassa on kahdeksan pelitilaa ja paikallinen harjoitteluhistoria. Eri lasten
+tuloksia voi pitää erillään käyttämällä eri selainprofiileja. Asetusten sopivuus
+käytännössä on vielä arvioitava iPadilla, iPhonella ja lasten kanssa.
 
 Version 2.0 suunnitelmiin kuuluvat seuraavat kokonaisuudet.
 
-- Puuttuvat pelitilat sekä harjoittelu, joka hyödyntää lapsen omia vastauksia,
-  vastausaikoja, vihjeitä ja aikaisempien suoritusten ajankohtia.
+- Pelaajakohtainen oppimisen seuranta ja mukautuksen jatkokehitys käyttäjäpalautteen perusteella.
 - Käyttäjä- ja perhetilit, Node.js- ja SQLite-pohjainen REST API sekä tulosten synkronointi.
 - Offline-harjoittelu ja kotivalikkoon asennettava verkkosovellus (PWA).
 - Kokemuspisteet, saavutukset ja osaamiskartta sekä selaintestit Playwrightilla.
