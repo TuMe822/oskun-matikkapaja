@@ -1,5 +1,6 @@
 export const fi = {
   appName: 'Oskun Matikkapaja',
+  osku: 'Osku',
   language: {
     label: 'Kieli',
     fi: { short: 'FI', name: 'Suomi' },
@@ -12,7 +13,7 @@ export const fi = {
   },
   history: {
     title: 'Harjoitteluhistoria',
-    description: 'Jos selain sallii tallennuksen, se muistaa enintään {n} viimeisintä vastausyritystä. Kaikilla saman selainprofiilin käyttäjillä on yhteinen historia.',
+    description: 'Jos selain sallii tallennuksen, se muistaa enintään {n} viimeisintä vastausyritystä. Osku valitsee niiden avulla laskuja Päivän harjoitukseen ja Vaikeisiin laskuihin. Kaikilla saman selainprofiilin käyttäjillä on yhteinen historia.',
     clear: 'Tyhjennä historia',
     question: 'Poistetaanko kaikkien harjoitteluhistoria tästä selainprofiilista? Poistoa ei voi perua.',
     cancel: 'Peruuta',
@@ -28,7 +29,7 @@ export const fi = {
     mixed: { name: 'Sekaharjoittelu', desc: 'Taulut sekaisin' },
     challenge: { name: 'Oskun haaste', desc: 'Jokaisesta taulusta' },
     speed: { name: 'Pikahaaste', desc: 'Montako ehdit?' },
-    tricky: { name: 'Vaikeat laskut', desc: 'Sinun vaikeimmat' },
+    tricky: { name: 'Vaikeat laskut', desc: 'Kerrataan pulmat' },
     daily: { name: 'Päivän harjoitus', desc: 'Kertausta ja uutta' },
     mastery: { name: 'Mestarikoe', desc: 'Ilman vihjeitä' },
   },
@@ -45,6 +46,7 @@ export const fi = {
     home: 'Etusivulle',
     progress: '{n} / {total}',
     quit: 'Lopeta',
+    question: '{a} × {b} =',
     answer: 'Vastauksesi',
     erase: 'Pyyhi',
     ok: 'OK',
@@ -94,6 +96,7 @@ export const fi = {
     plus: ' + ',
     addition: '{terms} = {answer}',
     jumps: 'Aloita nollasta. Hyppää aina {b} eteenpäin. Hyppyjä on {a}.',
+    oneJump: 'Aloita nollasta ja hyppää kerran {b} eteenpäin.',
     jumpSeparator: ' → ',
     add: '{p} + {b} = {answer}',
     subtract: '{p} − {b} = {answer}',
@@ -106,6 +109,7 @@ export const fi = {
     examples: 'Takaisin esimerkkeihin',
   },
   hints: {
+    stepSeparator: ', ',
     repeat: '{a} × {b} tarkoittaa {a} kertaa luku {b}: {sum}',
     add: 'Muistatko: {n} × {b} = {p}. Lisää siihen vielä {b}.',
     subtract: 'Muistatko: {n} × {b} = {p}. Vähennä siitä {b}.',

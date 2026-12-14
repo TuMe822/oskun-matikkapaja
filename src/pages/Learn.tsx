@@ -48,7 +48,7 @@ function explain(t: Messages, method: Method, problem: Problem) {
     }
     case 'jumps':
       return {
-        message: format(text.jumps, values),
+        message: format(a === 1 ? text.oneJump : text.jumps, values),
         detail: [0, ...hintFor(problem, 3).steps, answer].join(text.jumpSeparator),
       }
     case 'neighbour': {

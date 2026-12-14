@@ -2,6 +2,7 @@ import type { Messages } from './fi'
 
 export const en: Messages = {
   appName: "Osku's Math Workshop",
+  osku: 'Osku',
   language: {
     label: 'Language',
     fi: { short: 'FI', name: 'Suomi' },
@@ -14,7 +15,7 @@ export const en: Messages = {
   },
   history: {
     title: 'Practice history',
-    description: 'If your browser allows storage, it remembers up to {n} recent attempts. Everyone using this browser profile shares the same history.',
+    description: 'If your browser allows storage, it remembers up to {n} recent attempts. Osku uses them to choose sums for Today’s practice and Tricky sums. Everyone using this browser profile shares the same history.',
     clear: 'Clear history',
     question: 'Clear practice history for everyone using this browser profile? This cannot be undone.',
     cancel: 'Cancel',
@@ -30,8 +31,8 @@ export const en: Messages = {
     mixed: { name: 'Mixed practice', desc: 'Tables mixed up' },
     challenge: { name: "Osku's challenge", desc: 'Try every table' },
     speed: { name: 'Speed challenge', desc: 'How many can you do?' },
-    tricky: { name: 'Tricky sums', desc: 'Your hardest ones' },
-    daily: { name: "Today's practice", desc: 'Review and new' },
+    tricky: { name: 'Tricky sums', desc: 'Let’s try again' },
+    daily: { name: "Today's practice", desc: 'Old and new sums' },
     mastery: { name: 'Mastery test', desc: 'No hints' },
   },
   options: {
@@ -47,6 +48,7 @@ export const en: Messages = {
     home: 'Home',
     progress: '{n} / {total}',
     quit: 'Quit',
+    question: '{a} × {b} =',
     answer: 'Your answer',
     erase: 'Erase',
     ok: 'OK',
@@ -55,7 +57,7 @@ export const en: Messages = {
     ready: 'Type your answer and press OK.',
     praise: ['Correct!', 'Great!', 'Awesome!', 'Exactly!'],
     retry: 'Almost! Try again.',
-    reveal: 'The answer is {answer}. Let’s practise this one more.',
+    reveal: 'The answer is {answer}. Let’s practise this one again.',
     next: 'Continue',
     resultsTitle: 'Great work!',
     resultsScore: '{correct} / {total} correct',
@@ -95,7 +97,8 @@ export const en: Messages = {
     once: 'Start at zero and add {b} just once.',
     plus: ' + ',
     addition: '{terms} = {answer}',
-    jumps: 'Start at zero. Jump forward by {b} each time until you reach {answer}.',
+    jumps: 'Start at zero. Make {a} jumps of {b} each.',
+    oneJump: 'Start at zero and jump forward by {b} once.',
     jumpSeparator: ' → ',
     add: '{p} + {b} = {answer}',
     subtract: '{p} − {b} = {answer}',
@@ -108,6 +111,7 @@ export const en: Messages = {
     examples: 'Back to examples',
   },
   hints: {
+    stepSeparator: ', ',
     repeat: '{a} × {b} means {a} lots of {b}: {sum}',
     add: 'Remember: {n} × {b} = {p}. Add {b} more.',
     subtract: 'Remember: {n} × {b} = {p}. Take away {b}.',

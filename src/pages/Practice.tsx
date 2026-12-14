@@ -195,7 +195,7 @@ export function Practice({ mode, plan, createPicker, onAgain, againLabel }: Prop
 
       <p className="equation">
         <span aria-live="polite" aria-atomic="true">
-          {problem.a} × {problem.b} =
+          {format(t.play.question, { a: problem.a, b: problem.b })}
         </span>
         <span className={input ? 'answer-box' : 'answer-box answer-box--empty'} aria-label={t.play.answer}>
           {feedback.kind === 'correct' ? problem.answer : input || '?'}
