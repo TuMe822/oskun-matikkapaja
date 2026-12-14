@@ -1,4 +1,4 @@
-# Oskun Matikkapaja 1.0
+# Oskun Matikkapaja 1.0.0
 
 Oskun Matikkapajassa lapsi harjoittelee kertotauluja 1–10 omaan tahtiin. Kun lasku tuntuu
 vaikealta, Osku näyttää eri tapoja ratkaista se. Sovellus toimii selaimessa suomeksi ja
@@ -295,8 +295,10 @@ Myöhemmin voidaan selvittää myös kaupallisen version mahdollisuuksia.
 
 ## Julkaisu
 
-Noudata [julkaisuohjetta](FINAL_ACCEPTANCE.md#julkaisu-hyväksynnän-jälkeen)
-vasta Tuomaksen hyväksynnän jälkeen. Julkaisun kohde on https://3lm.fi/matikkapaja/.
+Julkaistu versio 1.0.0 on osoitteessa https://3lm.fi/matikkapaja/.
+Julkaisun commit on `06f1c9ca`, ja sama tunniste näkyy [version.txt-tiedostossa](https://3lm.fi/matikkapaja/version.txt).
+Annettu Git-tag on `v1.0.0`. Julkaisun tarkistus, savutestaus ja palautusmenettely
+löytyvät [hyväksyntäraportista](FINAL_ACCEPTANCE.md#julkaisu-hyväksynnän-jälkeen).
 
     bash scripts/deploy.sh             # julkaise nykyinen commit
     bash scripts/deploy.sh --rollback  # palaa edelliseen julkaisuun
