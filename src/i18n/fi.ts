@@ -10,6 +10,16 @@ export const fi = {
     daily: 'Päivän harjoitus',
     choose: 'Valitse harjoitus',
   },
+  history: {
+    title: 'Harjoitteluhistoria',
+    description: 'Jos selain sallii tallennuksen, se muistaa enintään {n} viimeisintä vastausyritystä. Kaikilla saman selainprofiilin käyttäjillä on yhteinen historia.',
+    clear: 'Tyhjennä historia',
+    question: 'Poistetaanko kaikkien harjoitteluhistoria tästä selainprofiilista? Poistoa ei voi perua.',
+    cancel: 'Peruuta',
+    confirm: 'Kyllä, tyhjennä',
+    cleared: 'Harjoitteluhistoria on tyhjennetty.',
+    failed: 'Harjoitteluhistorian tyhjennys ei onnistunut. Tarkista selaimen asetukset.',
+  },
   modes: {
     title: 'Mitä harjoitellaan?',
     back: 'Takaisin',

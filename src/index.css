@@ -228,6 +228,33 @@ button:disabled {
   padding: 0 8px;
 }
 
+.history {
+  text-align: center;
+  scroll-margin-block: calc(var(--space) + var(--safe-bottom));
+}
+
+.history .card,
+.history [role="status"]:not(:empty) {
+  margin-top: 12px;
+}
+
+.history p {
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+/* A double tap on Clear must never reach the confirmation button. */
+.history-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.history-actions button {
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 360px) {
   .home-header h1 { font-size: 1.3rem; }
 }

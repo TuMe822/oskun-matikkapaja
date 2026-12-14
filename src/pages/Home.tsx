@@ -1,9 +1,19 @@
+import { useLayoutEffect } from 'react'
 import { Link } from 'react-router'
+import { HistoryControls } from '../components/HistoryControls'
 import { Osku } from '../components/Osku'
 import { useI18n } from '../i18n/context'
 
 export function Home() {
   const { lang, setLang, t } = useI18n()
+
+  // Don't carry the history panel's scroll position into the next page.
+  useLayoutEffect(() => {
+    return () => {
+      document.documentElement.scrollTop = 0
+    }
+  }, [])
+
   return (
     <main className="page">
       <header className="home-header">
@@ -34,6 +44,7 @@ export function Home() {
       <Link className="button button--secondary" to="/modes">
         {t.home.choose}
       </Link>
+      <HistoryControls />
     </main>
   )
 }

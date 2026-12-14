@@ -178,6 +178,9 @@ describe('Speed challenge', () => {
   it('cleans up both timers on quit and leaves the next untimed session alone', () => {
     renderAt()
     answer(correctAnswer())
+    // Let jsdom dispatch the zero-delay storage event before counting game timers.
+    advance(0)
+    expect(vi.getTimerCount()).toBe(2)
     fireEvent.click(screen.getByRole('link', { name: 'Lopeta' }))
     expect(vi.getTimerCount()).toBe(0)
     fireEvent.click(screen.getByRole('link', { name: 'Päivän harjoitus' }))

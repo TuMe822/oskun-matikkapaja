@@ -37,10 +37,26 @@ Osku-hahmo © Tuomas Alanko
 
 Kahden virheen jälkeen laskusta saa nolla pistettä. Jokainen lasku lasketaan tulokseen kerran.
 
-**Tietojen säilyminen.** Vastaukset säilyvät vain harjoituksen ajan. Sivun lataaminen uudelleen
-aloittaa harjoituksen alusta. Kielivalinta tallentuu selaimen paikalliseen tallennustilaan
-avaimella `om1-lang`, jos selain sallii sen. Ilman tallennettua valintaa englanninkielinen
-selain avaa sovelluksen englanniksi ja muut selaimet suomeksi.
+**Kielivalinta** tallentuu selaimen paikalliseen tallennustilaan avaimella `om1-lang`, jos
+selain sallii sen. Ilman tallennettua valintaa englanninkielinen selain avaa sovelluksen
+englanniksi ja muut selaimet suomeksi.
+
+### Harjoitteluhistoria tässä kokeiluhaarassa
+
+Selain säilyttää enintään 1 000 viimeisintä vastausyritystä kaikista pelitiloista yhteensä.
+Myös ensimmäinen väärä vastaus säilyy, vaikka lopettaisit ennen uusintaa. Tyhjä vastaus,
+pelkkä vihje, Opi-tilan esimerkin katselu tai ajan jälkeen lähetetty vastaus ei lisää historiaa.
+Sivun lataaminen uudelleen aloittaa kierroksen alusta. Aiemmat vastaukset eivät vaikuta
+kierroksen pisteisiin.
+
+**Sama selainprofiili tarkoittaa yhteistä historiaa.** Sovellus ei erota samalla profiililla
+harjoittelevia lapsia. Se ei tallenna käyttäjätunnisteita eikä lähetä vastauksia palvelimelle.
+Jos selain estää tallennuksen tai tila loppuu, voit jatkaa pelaamista ja saat tuloksen.
+Tallentamatta jääneet vastaukset eivät säily seuraavalle kierrokselle.
+
+Voit poistaa historian etusivulta valitsemalla **Harjoitteluhistoria** → **Tyhjennä historia**.
+**Peruuta** säilyttää vastaukset. **Kyllä, tyhjennä** poistaa kaikkien tämän selainprofiilin
+käyttäjien harjoitteluhistorian. Poistoa ei voi perua. Kielivalinta säilyy.
 
 ### Opi tässä kokeiluhaarassa
 
@@ -117,6 +133,8 @@ flowchart TD
     Learn -->|Kokeile itse| Practice
     Play -->|practicePlan, speedPlan tai masteryPlan| Practice[Harjoitusnäkymä]
     Practice -->|Vastaus tai vihjepyyntö| Session[Harjoitusistunto]
+    Practice -->|Hyväksytty vastausyritys| History[Paikallinen harjoitteluhistoria]
+    Home -->|Vahvistettu tyhjennys| History
     Practice -->|Pikahaasteen aika loppuu| Session
     Session -->|Pyyntö| Picker[Laskujen valinta]
     Picker -->|Seuraava lasku| Session
@@ -133,6 +151,7 @@ flowchart TD
 | [src/components/](src/components/) | Osku, numeronäppäimistö, kuvakkeet, valintapainikkeet ja vihjetekstien muodostus |
 | [src/i18n/](src/i18n/) | Kielivalinta, suomen- ja englanninkieliset tekstit ja paikkamerkit |
 | [src/engine/](src/engine/) | Laskut, vastausten tarkistus, harjoitusistunto, vihjeet ja pisteet |
+| [src/history.ts](src/history.ts) | Selainprofiilin yrityshistorian tarkistus, tallennus ja tyhjennys |
 
 ### Oppimismoottori
 
@@ -153,6 +172,18 @@ riippuvuutta Reactista tai selaimen rajapinnoista.
   `final` merkitsee laskun viimeisen yrityksen. Näin uusintayritys ei kasvata laskumäärää.
   Uuden laskun vastausaika alkaa edellisen palautteen päätyttyä.
 
+### Paikallinen tallennus
+
+Harjoitusnäkymä tallentaa `session.submit`-kutsun palauttaman yrityksen ja pelitilan
+heti lähetyksen yhteydessä. Selaimen `localStorage`-avain `om1-history-v1` sisältää
+yritykset kirjausjärjestyksessä. Seuraava yritys korvaa vanhimman, kun raja täyttyy.
+Laskut 7 × 8 ja 8 × 7 säilyvät erillisinä. Historia ei vielä ohjaa laskujen valintaa.
+
+Lukeminen ohittaa virheelliset tietueet. Jos koko sisältö on rikki tai ylittää 256 000
+merkkiä, historia alkaa seuraavasta onnistuneesta kirjauksesta. Jos selain estää lukemisen,
+sovellus jättää vanhan historian koskematta. Samanaikaiset kirjoitukset eri välilehdissä
+voivat korvata toisensa.
+
 ## Testaus
 
 `npm test` ajaa Vitestillä moottorin ja käyttöliittymän testit. Yksittäistä osaa voi testata
@@ -168,6 +199,8 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
   ajan loppumisen kesken palautteen tai uusintayrityksen, taustalta paluun ja uuden kierroksen.
 - Mestarikokeessa testataan taulun kattavuus, yksi yritys laskua kohti, vihjeiden puuttuminen,
   palautteen ajoitus, kerrattavat laskut, pisteytys ja uusi koe. Testeissä käytetään molempia kieliä.
+- Historian testit kattavat kaikki kahdeksan tilaa, uusinnat, keskeytykset, aikarajan,
+  tallennusrajan, vioittuneen sisällön, tallennusvirheet ja tyhjennyksen vahvistuksineen.
 - [GitHub Actions](.github/workflows/ci.yml) ajaa komennot `npm ci`, `npm run lint`,
   `npm test` ja `npm run build` main-haaran pushien ja pull requestien yhteydessä.
 
@@ -175,8 +208,8 @@ esimerkiksi komennolla `npm test -- src/pages/Practice.test.tsx`.
 
 Kurssiversion ydin on yksittäinen harjoituskierros. Oskun haaste ja Vaikeat laskut käyttävät
 samaa arvontaa kuin sekaharjoittelu. Päivän harjoitus on kymmenen satunnaisen laskun kierros.
-Tässä kokeiluhaarassa myös Opi, Pikahaaste ja Mestarikoe ovat käytettävissä.
-Kierrosten välinen tuloshistoria ja mukautuva laskujen valinta ovat vielä kesken.
+Tässä kokeiluhaarassa myös Opi, Pikahaaste, Mestarikoe ja paikallinen harjoitteluhistoria
+ovat käytettävissä. Mukautuva laskujen valinta on vielä kesken.
 
 Version 2.0 suunnitelmiin kuuluvat seuraavat kokonaisuudet.
 

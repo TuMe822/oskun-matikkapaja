@@ -12,6 +12,16 @@ export const en: Messages = {
     daily: "Today's practice",
     choose: 'Choose practice',
   },
+  history: {
+    title: 'Practice history',
+    description: 'If your browser allows storage, it remembers up to {n} recent attempts. Everyone using this browser profile shares the same history.',
+    clear: 'Clear history',
+    question: 'Clear practice history for everyone using this browser profile? This cannot be undone.',
+    cancel: 'Cancel',
+    confirm: 'Yes, clear history',
+    cleared: 'Practice history cleared.',
+    failed: 'Could not clear practice history. Check your browser settings.',
+  },
   modes: {
     title: 'What shall we practise?',
     back: 'Back',

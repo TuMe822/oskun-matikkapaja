@@ -7,6 +7,7 @@ import { hintText } from '../components/hintText'
 import {
   createBagPicker, createSession, hintFor, MAX_HINTS, problemKey, problemsFor, type Picker, type Problem,
 } from '../engine'
+import { recordAttempt } from '../history'
 import { useI18n } from '../i18n/context'
 import { format } from '../i18n/format'
 import type { ModeId, PracticePlan, SpeedPlan } from '../modes'
@@ -83,6 +84,7 @@ export function Practice({ mode, plan, createPicker = createBagPicker, onAgain, 
     const shown = session.current
     const result = session.submit(input)
     if (!result) return
+    recordAttempt(mode, result.attempt)
     setInput('')
     // In a test, advance identically for correct and incorrect answers.
     if (mastery) return
