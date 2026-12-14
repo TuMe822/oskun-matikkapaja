@@ -323,3 +323,8 @@ Mitatun 26 profiilin ja tulosten automaattinen tiedosto syntyy vain tilapäisen�
 Tuomas hyväksyi QA-001:n vaakatilan fyysisessä laitetestauksessa arvosanalla 5/5. QA-002:ssa `.page.practice`-näkymän automaattinen `margin-top:auto` jätti tyhjää ennen näppäimistöä. Se poistettiin. Harjoituksen elementtiväli ja numeronäppäimistön väli ovat 8 px. Kosketuspainikkeiden koot ja QA-001:n vaakatila säilyvät.
 
 Chromium 156 tarkisti QA-002:n jälkeen 26 näyttöprofiilia kahdella kielellä, 3 224 näkymää ja 39 988 painiketta. Nolla löydettyä virhettä. Lint, Vitest 190/190 (17 tiedostoa), TypeScript ja build läpäisivät. Safari uusintatestaus kuuluu fyysiseen laitetestaukseen.
+
+
+## QA-002 fyysinen hyväksyntä
+
+Tuomas hyväksyi QA-002:n manuaalisen testauksen perusteella. QA-001:n vaakasuunnan asettelu säilytetään. Automaattisen Chromium-simulaation sekä lint-, Vitest-, TypeScript- ja build-tulokset ovat edellisessä osassa. Kattavaa VoiceOver-testausta ei tehty, ja se siirretään jatkokehitykseen. Suoritushistorian säilymistä ja mukautuvaa oppimista ei varmistettu lyhyessä manuaalisessa kokeessa. Niiden automaattiset tulokset löytyvät aiemmasta hyväksyntäosiosta. Lasten käyttäjätestien tuloksia ei kirjata ilman erillistä havaintoaineistoa.
